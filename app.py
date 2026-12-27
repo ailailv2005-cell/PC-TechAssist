@@ -8,12 +8,14 @@ st.set_page_config(
     layout="wide"
 )
 
-# تنسيق مخصص مع دعم كامل للغة العربية (RTL)
+# تنسيق مخصص يحافظ على استقرار الشريط الجانبي والتبويبات مع دعم العربية
 st.markdown("""
     <style>
     .stApp {
         background: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
         color: #f3f4f6;
+    }
+    .block-container {
         direction: rtl;
         text-align: right;
     }
@@ -23,6 +25,7 @@ st.markdown("""
         padding: 8px;
         border-radius: 12px;
         border: 1px solid rgba(55, 65, 81, 0.5);
+        flex-wrap: wrap;
         direction: rtl;
     }
     .stTabs [data-baseweb="tab"] {
@@ -53,6 +56,7 @@ st.markdown("""
         text-align: center;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         margin-bottom: 20px;
+        direction: rtl;
     }
     .metric-card {
         background: rgba(31, 41, 55, 0.6);
@@ -60,6 +64,7 @@ st.markdown("""
         padding: 15px;
         border-radius: 12px;
         text-align: center;
+        direction: rtl;
     }
     .stButton>button {
         background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -77,9 +82,15 @@ st.markdown("""
     }
     [data-testid="stSidebar"] {
         background-color: #0d1322;
-        border-left: 1px solid #1f2937;
+        border-right: 1px solid #1f2937;
+        min-width: 260px !important;
+        max-width: 85vw !important;
+    }
+    [data-testid="stSidebar"] * {
         direction: rtl;
         text-align: right;
+        writing-mode: horizontal-tb !important;
+        white-space: normal !important;
     }
     table {
         direction: rtl;
@@ -101,7 +112,7 @@ with st.sidebar:
     st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
     st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
     st.markdown("---")
-    st.caption("الإصدار: 17.0 (النسخة العربية المستقرة)")
+    st.caption("الإصدار: 17.1 (النسخة العربية المستقرة)")
 
 # تبويبات التنقل الرئيسية
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
@@ -173,25 +184,25 @@ with tab2:
         )
 
     if st.button("🚀 تشغيل التشخيص الهندسي الفوري"):
+        if "RAM" in component:
+            steps = "1. **إخراج شرائح الذاكرة:** افصل الطاقة بالكامل وفك شرائح الرام (RAM) بحذر من منافذها.<br>2. **تنظيف الأسنان الذهبية:** نظّف نقاط التلامس الذهبية برفق باستخدام ممحاة ناعمة لإزالة الأكسدة.<br>3. **إعادة التثبيت:** أعد تركيب الشرائح في منافذ بديلة وتأكد من سماع صوت إحكام القفل."
+        elif "CPU" in component:
+            steps = "1. **توصيل مروحة المعالج:** تأكد من تثبيت كابل المروحة في منفذ `CPU_FAN` ودورانها بحرية.<br>2. **فحص المعجون الحراري:** افحص المعجون الحراري بين المعالج والمشتت؛ نظّفه وأعد وضعه إذا كان جافاً.<br>3. **تثبيت المشتت:** تأكد من توزيع الضغط بشكل متساوٍ على سطح المعالج."
+        elif "PSU" in component:
+            steps = "1. **كابلات الطاقة الرئيسية:** افحص كابل الكهرباء وتأكد من إحكام توصيل كابل 24-pin ATX وكابل 8-pin EPS.<br>2. **أسلاك اللوحة الأمامية:** تحقق من توصيل أسلاك زر التشغيل في منافذ `F_PANEL` باللوحة الأم.<br>3. **مصدر الكهرباء:** اختبر المقبس الجداري ومنظم الجهد ومفتاح تشغيل مزود الطاقة."
+        elif "HDD" in component or "SSD" in component:
+            steps = "1. **كابلات البيانات والطاقة:** تأكد من إحكام توصيل كابلات SATA للبيانات والطاقة (أو تثبيت قرص M.2 NVMe).<br>2. **التعرف في BIOS:** ادخل إلى إعدادات BIOS/UEFI وتأكد من ظهور القرص في اللوحة الأم.<br>3. **فحص القطاعات التالفة:** استخدم أدوات فحص حالة القرص (S.M.A.R.T.) للتأكد من سلامته."
+        elif "CMOS" in component or "BIOS" in component:
+            steps = "1. **فحص جهد البطارية:** قِس جهد بطارية CR2032 بجهاز القياس (الملتيميتر)؛ يجب أن يكون قريباً من 3.0 فولت.<br>2. **إعادة ضبط BIOS:** أخرج البطارية لمدة دقيقتين أو استخدم جمبر `CLR_CMOS` لمسح الإعدادات الخاطئة.<br>3. **تحديث النظام الأساسي:** تحقق مما إذا كان هناك تحديث ضروري للـ BIOS لحل تعارض العتاد."
+        else:
+            steps = "1. **الفحص البصري الكامل:** افحص كابلات الشاشة (HDMI/DP) وتأكد من تثبيت كارت الشاشة جيداً في منفذ PCIe.<br>2. **مراقبة الحرارة:** راقب درجات حرارة القطع تحت الضغط لاستبعاد الاختناق الحراري.<br>3. **فحص التماس الكهربائي:** تأكد من وجود قواعد التثبيت (Standoffs) بشكل صحيح أسفل اللوحة الأم لمنع أي قصر كهربائي."
+
         st.markdown(f"""
             <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; padding: 20px; border-radius: 12px; margin-top: 15px; direction: rtl; text-align: right;">
             <h3 style="color: #34d399; margin-top: 0;">✅ نتائج التشخيص الميداني لـ ({component} — العَرَض: {symptom}):</h3>
-            """, unsafe_allow_html=True)
-        
-        if "RAM" in component:
-            st.markdown("1. **إخراج شرائح الذاكرة:** افصل الطاقة بالكامل وفك شرائح الرام (RAM) بحذر من منافذها.<br>2. **تنظيف الأسنان الذهبية:** نظّف نقاط التلامس الذهبية برفق باستخدام ممحاة ناعمة لإزالة الأكسدة.<br>3. **إعادة التثبيت:** أعد تركيب الشرائح في منافذ بديلة وتأكد من سماع صوت إحكام القفل.", unsafe_allow_html=True)
-        elif "CPU" in component:
-            st.markdown("1. **توصيل مروحة المعالج:** تأكد من تثبيت كابل المروحة في منفذ `CPU_FAN` ودورانها بحرية.<br>2. **فحص المعجون الحراري:** افحص المعجون الحراري بين المعالج والمشتت؛ نظّفه وأعد وضعه إذا كان جافاً.<br>3. **تثبيت المشتت:** تأكد من توزيع الضغط بشكل متساوٍ على سطح المعالج.", unsafe_allow_html=True)
-        elif "PSU" in component:
-            st.markdown("1. **كابلات الطاقة الرئيسية:** افحص كابل الكهرباء وتأكد من إحكام توصيل كابل 24-pin ATX وكابل 8-pin EPS.<br>2. **أسلاك اللوحة الأمامية:** تحقق من توصيل أسلاك زر التشغيل في منافذ `F_PANEL` باللوحة الأم.<br>3. **مصدر الكهرباء:** اختبر المقبس الجداري ومنظم الجهد ومفتاح تشغيل مزود الطاقة.", unsafe_allow_html=True)
-        elif "HDD" in component or "SSD" in component:
-            st.markdown("1. **كابلات البيانات والطاقة:** تأكد من إحكام توصيل كابلات SATA للبيانات والطاقة (أو تثبيت قرص M.2 NVMe).<br>2. **التعرف في BIOS:** ادخل إلى إعدادات BIOS/UEFI وتأكد من ظهور القرص في اللوحة الأم.<br>3. **فحص القطاعات التالفة:** استخدم أدوات فحص حالة القرص (S.M.A.R.T.) للتأكد من سلامته.", unsafe_allow_html=True)
-        elif "CMOS" in component or "BIOS" in component:
-            st.markdown("1. **فحص جهد البطارية:** قِس جهد بطارية CR2032 بجهاز القياس (الملتيميتر)؛ يجب أن يكون قريباً من 3.0 فولت.<br>2. **إعادة ضبط BIOS:** أخرج البطارية لمدة دقيقتين أو استخدم جمبر `CLR_CMOS` لمسح الإعدادات الخاطئة.<br>3. **تحديث النظام الأساسي:** تحقق مما إذا كان هناك تحديث ضروري للـ BIOS لحل تعارض العتاد.", unsafe_allow_html=True)
-        else:
-            st.markdown("1. **الفحص البصري الكامل:** افحص كابلات الشاشة (HDMI/DP) وتأكد من تثبيت كارت الشاشة جيداً في منفذ PCIe.<br>2. **مراقبة الحرارة:** راقب درجات حرارة القطع تحت الضغط لاستبعاد الاختناق الحراري.<br>3. **فحص التماس الكهربائي:** تأكد من وجود قواعد التثبيت (Standoffs) بشكل صحيح أسفل اللوحة الأم لمنع أي قصر كهربائي.", unsafe_allow_html=True)
-        
-        st.markdown("</div>", unsafe_allow_html=True)
+            <div>{steps}</div>
+            </div>
+        """, unsafe_allow_html=True)
         st.balloons()
 
 # --- 3. إدارة تذاكر الورشة ---
