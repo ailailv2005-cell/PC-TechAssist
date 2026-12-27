@@ -1,3 +1,4 @@
+import requests
 import streamlit as st
 
 # إعدادات الصفحة الأساسية
@@ -7,7 +8,7 @@ st.set_page_config(
     layout="wide"
 )
 
-# تنسيق مخصص يحافظ على استقرار الشريط الجانبي والتبويبات مع دعم العربية
+# تنسيق مخصص يدعم العربية مع جداول قابلة للسحب والتبويبات من اليسار إلى اليمين حسب طلبك
 st.markdown("""
     <style>
     .stApp {
@@ -18,23 +19,26 @@ st.markdown("""
         direction: rtl;
         text-align: right;
     }
+
+    /* التبويبات من اليسار إلى اليمين مع تمرير أفقي ناعم */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 6px;
-        background-color: rgba(17, 24, 39, 0.9);
-        padding: 8px;
-        border-radius: 12px;
-        border: 1px solid rgba(55, 65, 81, 0.5);
-        direction: rtl !important;
+        direction: ltr !important;
         justify-content: flex-start !important;
         flex-wrap: nowrap !important;
         overflow-x: auto !important;
         -webkit-overflow-scrolling: touch;
+        gap: 6px;
+        background-color: rgba(17, 24, 39, 0.92);
+        padding: 8px;
+        border-radius: 12px;
+        border: 1px solid rgba(55, 65, 81, 0.6);
         scrollbar-width: none;
     }
     .stTabs [data-baseweb="tab-list"]::-webkit-scrollbar {
         display: none;
     }
     .stTabs [data-baseweb="tab"] {
+        direction: rtl !important;
         flex: 0 0 auto;
         white-space: nowrap !important;
         background-color: #1f2937;
@@ -44,18 +48,13 @@ st.markdown("""
         font-weight: 700;
         font-size: 13px;
         border: 1px solid transparent;
-        transition: all 0.3s ease;
-    }
-    .stTabs [data-baseweb="tab"]:hover {
-        background-color: #374151;
-        color: #ffffff;
     }
     .stTabs [aria-selected="true"] {
         background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
         color: #ffffff !important;
         border: 1px solid #60a5fa !important;
-        box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
     }
+
     .cyber-card {
         background: linear-gradient(145deg, #161e2e 0%, #0f172a 100%);
         border: 1px solid #3b82f6;
@@ -67,27 +66,54 @@ st.markdown("""
         direction: rtl;
     }
     .metric-card {
-        background: rgba(31, 41, 55, 0.6);
-        border: 1px solid rgba(59, 130, 246, 0.3);
+        background: rgba(31, 41, 55, 0.65);
+        border: 1px solid rgba(59, 130, 246, 0.35);
         padding: 15px;
         border-radius: 12px;
         text-align: center;
         direction: rtl;
     }
-    .stButton>button {
+
+    /* جداول RTL قابلة للسحب الأفقي بدون تقطيع الأسماء أو الأكواد */
+    .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 12px;
+        border: 1px solid rgba(55, 65, 81, 0.7);
+        background: rgba(17, 24, 39, 0.75);
+        margin-top: 10px;
+    }
+    .table-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+        direction: rtl;
+        text-align: right;
+        min-width: 640px;
+    }
+    .table-wrap th, .table-wrap td {
+        padding: 12px 14px;
+        border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+        white-space: nowrap !important;
+        text-align: right !important;
+        vertical-align: middle;
+    }
+    .table-wrap th {
+        background: rgba(30, 41, 59, 0.95);
+        color: #93c5fd;
+        font-weight: 700;
+    }
+
+    .stButton>button, .stFormSubmitButton>button {
         background: linear-gradient(135deg, #10b981 0%, #059669 100%);
         color: white;
         font-weight: bold;
         border-radius: 10px;
         padding: 10px 24px;
         border: none;
-        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-        transition: all 0.3s ease;
+        width: 100%;
     }
-    .stButton>button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(16, 185, 129, 0.5);
-    }
+
     [data-testid="stSidebar"] {
         background-color: #0d1322;
         border-right: 1px solid #1f2937;
@@ -98,15 +124,6 @@ st.markdown("""
         direction: rtl;
         text-align: right;
         writing-mode: horizontal-tb !important;
-        white-space: normal !important;
-    }
-    table {
-        direction: rtl;
-        text-align: right;
-        width: 100%;
-    }
-    th, td {
-        text-align: right !important;
     }
     </style>
 """, unsafe_allow_html=True)
@@ -120,14 +137,14 @@ with st.sidebar:
     st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
     st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
     st.markdown("---")
-    st.caption("الإصدار: 17.3 (النسخة العربية المستقرة)")
+    st.caption("الإصدار: 17.4 (إصلاح الجداول والنموذج)")
 
 # تبويبات التنقل الرئيسية
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-    "🚀 الرئيسية", 
-    "🛠️ تشخيص الأعطال", 
-    "📋 تذاكر الورشة", 
-    "📦 قطع الغيار", 
+    "🚀 الرئيسية",
+    "🛠️ تشخيص الأعطال",
+    "📋 تذاكر الورشة",
+    "📦 قطع الغيار",
     "💡 الملاحظات والاقتراحات",
     "⚡ السلامة الكهربائية (ESD)"
 ])
@@ -139,17 +156,17 @@ with tab1:
         unsafe_allow_html=True,
     )
     st.subheader("نظام إدارة ورش الصيانة وتشخيص الأعطال العتادية والبرمجية بالذكاء الاصطناعي")
-    
+
     st.markdown("""
     <div class="cyber-card">
         <h3 style="color: #93c5fd; margin-bottom: 10px;">🚀 تصميم وتطوير</h3>
-        <h1 style="color: #60a5fa; text-shadow: 0 0 15px rgba(96, 165, 250, 0.5); margin: 10px 0;">
-            منتظر ثامر يوسف <span style="color: #cbd5e1; font-size: 0.55em; font-weight: 600;">— إعدادية المثنى المهنية المسائية</span>
-        </h1>
-        <p style="color: #9ca3af; font-size: 1.1em;"><b>التخصص:</b> تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</p>
+        <h2 style="color: #60a5fa; text-shadow: 0 0 15px rgba(96, 165, 250, 0.5); margin: 10px 0;">
+            منتظر ثامر يوسف <span style="color: #cbd5e1; font-size: 0.7em; font-weight: 600;">— إعدادية المثنى المهنية المسائية</span>
+        </h2>
+        <p style="color: #9ca3af; font-size: 1.05em;"><b>التخصص:</b> تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</p>
     </div>
     """, unsafe_allow_html=True)
-    
+
     st.markdown("### 📊 نظرة عامة على أداء الورشة (إحصائيات مباشرة)")
     col1, col2, col3, col4 = st.columns(4)
     with col1:
@@ -165,7 +182,7 @@ with tab1:
 with tab2:
     st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
     st.write("اختر القطعة المستهدفة والعَرَض الظاهر للحصول على خطوات فحص ومعالجة فورية:")
-    
+
     col1, col2 = st.columns(2)
     with col1:
         component = st.selectbox(
@@ -196,22 +213,22 @@ with tab2:
 
     if st.button("🚀 تشغيل التشخيص الهندسي الفوري"):
         if "RAM" in component:
-            steps = "1. **إخراج شرائح الذاكرة:** افصل الطاقة بالكامل وفك شرائح الرام (RAM) بحذر من منافذها.<br>2. **تنظيف الأسنان الذهبية:** نظّف نقاط التلامس الذهبية برفق باستخدام ممحاة ناعمة لإزالة الأكسدة.<br>3. **إعادة التثبيت:** أعد تركيب الشرائح في منافذ بديلة وتأكد من سماع صوت إحكام القفل."
+            steps = "1. <b>إخراج شرائح الذاكرة:</b> افصل الطاقة بالكامل وفك شرائح الرام (RAM) بحذر من منافذها.<br>2. <b>تنظيف الأسنان الذهبية:</b> نظّف نقاط التلامس الذهبية برفق باستخدام ممحاة ناعمة لإزالة الأكسدة.<br>3. <b>إعادة التثبيت:</b> أعد تركيب الشرائح في منافذ بديلة وتأكد من سماع صوت إحكام القفل."
         elif "CPU" in component:
-            steps = "1. **توصيل مروحة المعالج:** تأكد من تثبيت كابل المروحة في منفذ `CPU_FAN` ودورانها بحرية.<br>2. **فحص المعجون الحراري:** افحص المعجون الحراري بين المعالج والمشتت؛ نظّفه وأعد وضعه إذا كان جافاً.<br>3. **تثبيت المشتت:** تأكد من توزيع الضغط بشكل متساوٍ على سطح المعالج."
+            steps = "1. <b>توصيل مروحة المعالج:</b> تأكد من تثبيت كابل المروحة في منفذ <code>CPU_FAN</code> ودورانها بحرية.<br>2. <b>فحص المعجون الحراري:</b> افحص المعجون الحراري بين المعالج والمشتت؛ نظّفه وأعد وضعه إذا كان جافاً.<br>3. <b>تثبيت المشتت:</b> تأكد من توزيع الضغط بشكل متساوٍ على سطح المعالج."
         elif "PSU" in component:
-            steps = "1. **كابلات الطاقة الرئيسية:** افحص كابل الكهرباء وتأكد من إحكام توصيل كابل 24-pin ATX وكابل 8-pin EPS.<br>2. **أسلاك اللوحة الأمامية:** تحقق من توصيل أسلاك زر التشغيل في منافذ `F_PANEL` باللوحة الأم.<br>3. **مصدر الكهرباء:** اختبر المقبس الجداري ومنظم الجهد ومفتاح تشغيل مزود الطاقة."
+            steps = "1. <b>كابلات الطاقة الرئيسية:</b> افحص كابل الكهرباء وتأكد من إحكام توصيل كابل 24-pin ATX وكابل 8-pin EPS.<br>2. <b>أسلاك اللوحة الأمامية:</b> تحقق من توصيل أسلاك زر التشغيل في منافذ <code>F_PANEL</code> باللوحة الأم.<br>3. <b>مصدر الكهرباء:</b> اختبر المقبس الجداري ومنظم الجهد ومفتاح تشغيل مزود الطاقة."
         elif "HDD" in component or "SSD" in component:
-            steps = "1. **كابلات البيانات والطاقة:** تأكد من إحكام توصيل كابلات SATA للبيانات والطاقة (أو تثبيت قرص M.2 NVMe).<br>2. **التعرف في BIOS:** ادخل إلى إعدادات BIOS/UEFI وتأكد من ظهور القرص في اللوحة الأم.<br>3. **فحص القطاعات التالفة:** استخدم أدوات فحص حالة القرص (S.M.A.R.T.) للتأكد من سلامته."
+            steps = "1. <b>كابلات البيانات والطاقة:</b> تأكد من إحكام توصيل كابلات SATA للبيانات والطاقة (أو تثبيت قرص M.2 NVMe).<br>2. <b>التعرف في BIOS:</b> ادخل إلى إعدادات BIOS/UEFI وتأكد من ظهور القرص في اللوحة الأم.<br>3. <b>فحص القطاعات التالفة:</b> استخدم أدوات فحص حالة القرص (S.M.A.R.T.) للتأكد من سلامته."
         elif "CMOS" in component or "BIOS" in component:
-            steps = "1. **فحص جهد البطارية:** قِس جهد بطارية CR2032 بجهاز القياس (الملتيميتر)؛ يجب أن يكون قريباً من 3.0 فولت.<br>2. **إعادة ضبط BIOS:** أخرج البطارية لمدة دقيقتين أو استخدم جمبر `CLR_CMOS` لمسح الإعدادات الخاطئة.<br>3. **تحديث النظام الأساسي:** تحقق مما إذا كان هناك تحديث ضروري للـ BIOS لحل تعارض العتاد."
+            steps = "1. <b>فحص جهد البطارية:</b> قِس جهد بطارية CR2032 بجهاز القياس (الملتيميتر)؛ يجب أن يكون قريباً من 3.0 فولت.<br>2. <b>إعادة ضبط BIOS:</b> أخرج البطارية لمدة دقيقتين أو استخدم جمبر <code>CLR_CMOS</code> لمسح الإعدادات الخاطئة.<br>3. <b>تحديث النظام الأساسي:</b> تحقق مما إذا كان هناك تحديث ضروري للـ BIOS لحل تعارض العتاد."
         else:
-            steps = "1. **الفحص البصري الكامل:** افحص كابلات الشاشة (HDMI/DP) وتأكد من تثبيت كارت الشاشة جيداً في منفذ PCIe.<br>2. **مراقبة الحرارة:** راقب درجات حرارة القطع تحت الضغط لاستبعاد الاختناق الحراري.<br>3. **فحص التماس الكهربائي:** تأكد من وجود قواعد التثبيت (Standoffs) بشكل صحيح أسفل اللوحة الأم لمنع أي قصر كهربائي."
+            steps = "1. <b>الفحص البصري الكامل:</b> افحص كابلات الشاشة (HDMI/DP) وتأكد من تثبيت كارت الشاشة جيداً في منفذ PCIe.<br>2. <b>مراقبة الحرارة:</b> راقب درجات حرارة القطع تحت الضغط لاستبعاد الاختناق الحراري.<br>3. <b>فحص التماس الكهربائي:</b> تأكد من وجود قواعد التثبيت (Standoffs) بشكل صحيح أسفل اللوحة الأم لمنع أي قصر كهربائي."
 
         st.markdown(f"""
-            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; padding: 20px; border-radius: 12px; margin-top: 15px; direction: rtl; text-align: right;">
-            <h3 style="color: #34d399; margin-top: 0;">✅ نتائج التشخيص الميداني لـ ({component} — العَرَض: {symptom}):</h3>
-            <div>{steps}</div>
+            <div style="background: rgba(16, 185, 129, 0.12); border: 1px solid #10b981; padding: 20px; border-radius: 12px; margin-top: 15px; direction: rtl; text-align: right;">
+                <h3 style="color: #34d399; margin-top: 0;">✅ نتائج التشخيص الميداني لـ ({component} — العَرَض: {symptom}):</h3>
+                <div>{steps}</div>
             </div>
         """, unsafe_allow_html=True)
         st.balloons()
@@ -219,73 +236,150 @@ with tab2:
 # --- 3. إدارة تذاكر الورشة ---
 with tab3:
     st.header("📋 أوامر عمل الصيانة والإصلاح (تذاكر الورشة)")
-    st.write("متابعة الأجهزة الواردة وحالات الإصلاح النشطة داخل الورشة:")
-    
+    st.write("متابعة الأجهزة الواردة وحالات الإصلاح النشطة داخل الورشة (اسحب الجدول أفقياً على الموبايل):")
+
     st.markdown("""
-| رقم التذكرة | اسم العميل | نوع الجهاز | العطل المبلغ عنه | الحالة الحالية | الفني المسؤول |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **#WRK-101** | أحمد علي | حاسوب محمول HP ProBook | لا يعمل ولا يقلع | 🔄 قيد الفحص | منتظر ثامر |
-| **#WRK-102** | كرار محمد | حاسوب مكتبي مجمّع | شاشة سوداء مع صفارات إنذار | ⏳ بانتظار قطع غيار | فني الورشة |
-| **#WRK-103** | مصطفى حسن | حاسوب مكتبي Dell OptiPlex | إعادة تشغيل عشوائية متكررة | ✅ تم الإصلاح | منتظر ثامر |
-    """)
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>رقم التذكرة</th>
+                    <th>اسم العميل</th>
+                    <th>نوع الجهاز</th>
+                    <th>العطل المبلغ عنه</th>
+                    <th>الحالة الحالية</th>
+                    <th>الفني المسؤول</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>#WRK-101</b></td>
+                    <td>أحمد علي</td>
+                    <td>حاسوب محمول HP ProBook</td>
+                    <td>لا يعمل ولا يقلع</td>
+                    <td>🔄 قيد الفحص</td>
+                    <td>منتظر ثامر</td>
+                </tr>
+                <tr>
+                    <td><b>#WRK-102</b></td>
+                    <td>كرار محمد</td>
+                    <td>حاسوب مكتبي مجمّع</td>
+                    <td>شاشة سوداء مع صفارات إنذار</td>
+                    <td>⏳ بانتظار قطع غيار</td>
+                    <td>فني الورشة</td>
+                </tr>
+                <tr>
+                    <td><b>#WRK-103</b></td>
+                    <td>مصطفى حسن</td>
+                    <td>حاسوب مكتبي Dell OptiPlex</td>
+                    <td>إعادة تشغيل عشوائية متكررة</td>
+                    <td>✅ تم الإصلاح</td>
+                    <td>منتظر ثامر</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    """, unsafe_allow_html=True)
 
 # --- 4. مخزون قطع الغيار ---
 with tab4:
     st.header("📦 إدارة مخزون قطع الغيار")
     st.write("مراقبة المكونات العتادية والمواد الاستهلاكية المتوفرة في الورشة:")
-    
-    st.markdown("""
-| قطعة الغيار / المكون | الفئة | الكمية المتوفرة | حد التنبيه الأدنى | الحالة |
-| :--- | :--- | :--- | :--- | :--- |
-| **معجون حراري Arctic MX-4** | مواد استهلاكية | 15 | 5 | 🟢 متوفر |
-| **شرائح ذاكرة 8GB DDR4 RAM** | مكونات داخلية | 6 | 2 | 🟢 متوفر |
-| **مزود طاقة 500W (PSU)** | الطاقة | 2 | 3 | ⚠️ كمية منخفضة |
-| **بطاريات CR2032 CMOS** | صيانة عامة | 25 | 10 | 🟢 متوفر |
-    """)
 
-# --- 5. الملاحظات والاقتراحات (مربوط مع FormSubmit) ---
+    st.markdown("""
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>قطعة الغيار / المكون</th>
+                    <th>الفئة</th>
+                    <th>الكمية المتوفرة</th>
+                    <th>حد التنبيه الأدنى</th>
+                    <th>الحالة</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><b>معجون حراري Arctic MX-4</b></td>
+                    <td>مواد استهلاكية</td>
+                    <td>15</td>
+                    <td>5</td>
+                    <td>🟢 متوفر</td>
+                </tr>
+                <tr>
+                    <td><b>شرائح ذاكرة 8GB DDR4 RAM</b></td>
+                    <td>مكونات داخلية</td>
+                    <td>6</td>
+                    <td>2</td>
+                    <td>🟢 متوفر</td>
+                </tr>
+                <tr>
+                    <td><b>مزود طاقة 500W (PSU)</b></td>
+                    <td>الطاقة</td>
+                    <td>2</td>
+                    <td>3</td>
+                    <td>⚠️ كمية منخفضة</td>
+                </tr>
+                <tr>
+                    <td><b>بطاريات CR2032 CMOS</b></td>
+                    <td>صيانة عامة</td>
+                    <td>25</td>
+                    <td>10</td>
+                    <td>🟢 متوفر</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    """, unsafe_allow_html=True)
+
+# --- 5. الملاحظات والاقتراحات (إرسال مباشر عبر FormSubmit AJAX بدون ظهور كود) ---
 with tab5:
     st.header("💡 الإبلاغ عن مشكلة أو تقديم اقتراح")
     st.write("أرسل ملاحظتك أو اقترح عطلًا جديدًا ليصل مباشرة إلى بريد المطور:")
 
-    contact_form = """
-    <form action="https://formsubmit.co/ailailv2005@gmail.com" method="POST" target="_blank" style="direction: rtl; text-align: right; background: rgba(31, 41, 55, 0.7); padding: 20px; border-radius: 12px; border: 1px solid #3b82f6;">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_subject" value="رسالة جديدة من منصة بي سي تاك (PC TechAssist)!">
-        <input type="hidden" name="_template" value="table">
-        <input type="hidden" name="app_url" value="https://pc-techassist-xjghyqzoyhxmlk5cpgs8pf.streamlit.app/">
+    with st.form("formsubmit_contact", clear_on_submit=True):
+        name = st.text_input("👤 الاسم الكامل", placeholder="مثال: منتظر ثامر")
+        email = st.text_input("📧 البريد الإلكتروني", placeholder="example@gmail.com")
+        message = st.text_area("✍️ تفاصيل الاقتراح أو المشكلة", height=120, placeholder="اكتب وصف العطل أو الاقتراح...")
+        submitted = st.form_submit_button("📤 إرسال الملاحظة إلى المطور")
 
-        <label style="color: #93c5fd; font-weight: bold; display: block; margin-bottom: 5px;">👤 الاسم الكامل:</label>
-        <input type="text" name="name" placeholder="مثال: منتظر ثامر" required
-               style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #4b5563; background-color: #111827; color: white; box-sizing: border-box;">
-
-        <label style="color: #93c5fd; font-weight: bold; display: block; margin-bottom: 5px;">📧 البريد الإلكتروني:</label>
-        <input type="email" name="email" placeholder="example@gmail.com" required
-               style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #4b5563; background-color: #111827; color: white; box-sizing: border-box;">
-
-        <label style="color: #93c5fd; font-weight: bold; display: block; margin-bottom: 5px;">✍️ تفاصيل الاقتراح أو المشكلة:</label>
-        <textarea name="message" placeholder="اكتب وصف العطل أو الاقتراح..." required rows="4"
-                  style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #4b5563; background-color: #111827; color: white; box-sizing: border-box;"></textarea>
-
-        <button type="submit"
-                style="width: 100%; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 12px; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer;">
-            📤 إرسال الملاحظة إلى المطور
-        </button>
-    </form>
-    """
-    st.markdown(contact_form, unsafe_allow_html=True)
-    st.caption("ℹ️ عند الضغط على إرسال، سيفتح تبويب جديد لتأكيد الإرسال مباشرة إلى البريد الإلكتروني.")
+    if submitted:
+        if not name.strip() or not message.strip():
+            st.warning("يرجى إدخال الاسم وتفاصيل الملاحظة.")
+        else:
+            payload = {
+                "name": name.strip(),
+                "email": email.strip() or "no-reply@pctechassist.local",
+                "message": message.strip(),
+                "_subject": "رسالة جديدة من منصة بي سي تاك (PC TechAssist)!",
+                "_template": "table",
+                "_captcha": "false",
+                "app_url": "https://pc-techassist-xjghyqzoyhxmlk5cpgs8pf.streamlit.app/",
+            }
+            try:
+                res = requests.post(
+                    "https://formsubmit.co/ajax/ailailv2005@gmail.com",
+                    json=payload,
+                    headers={"Accept": "application/json"},
+                    timeout=15,
+                )
+                if res.status_code == 200:
+                    st.success("✅ تم إرسال رسالتك بنجاح إلى بريد المطور.")
+                else:
+                    st.error(f"تعذر الإرسال (رمز الحالة: {res.status_code}). حاول مرة أخرى.")
+            except Exception as e:
+                st.error(f"حدث خطأ أثناء الاتصال بالخدمة: {e}")
 
 # --- 6. السلامة الكهربائية ---
 with tab6:
     st.header("⚡ إجراءات السلامة من التفريغ الكهروستاتيكي (ESD)")
     st.markdown("""
-    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; padding: 20px; border-radius: 12px; color: #fca5a5; direction: rtl; text-align: right;">
-    <h3>⚠️ إرشادات السلامة الهندسية الحرجة لحماية القطع:</h3>
-    <ol>
-        <li><b>التأريض والتفريغ:</b> احرص دائماً على ارتداء سوار التأريض (ESD Wrist Strap) أو لمس سطح معدني مؤرض غير مطلي قبل التعامل مع اللوحات الإلكترونية الحساسة.</li>
-        <li><b>فصل الطاقة بالكامل:</b> افصل كابل الكهرباء الرئيسي من المقبس الجداري وفرّغ الشحنات المتبقية في المكثفات قبل فتح صندوق الحاسوب.</li>
-        <li><b>الأدوات المعزولة ومساحة العمل:</b> استخدم مفكات معزولة واعمل على بساط مضاد للكهرباء الساكنة؛ وتجنب السجاد أو الأقمشة التي تولّد شحنات كهربائية ساكنة.</li>
-    </ol>
+    <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; padding: 20px; border-radius: 12px; color: #fca5a5; direction: rtl; text-align: right;">
+        <h3>⚠️ إرشادات السلامة الهندسية الحرجة لحماية القطع:</h3>
+        <ol>
+            <li><b>التأريض والتفريغ:</b> احرص دائماً على ارتداء سوار التأريض (ESD Wrist Strap) أو لمس سطح معدني مؤرض غير مطلي قبل التعامل مع اللوحات الإلكترونية الحساسة.</li>
+            <li><b>فصل الطاقة بالكامل:</b> افصل كابل الكهرباء الرئيسي من المقبس الجداري وفرّغ الشحنات المتبقية في المكثفات قبل فتح صندوق الحاسوب.</li>
+            <li><b>الأدوات المعزولة ومساحة العمل:</b> استخدم مفكات معزولة واعمل على بساط مضاد للكهرباء الساكنة؛ وتجنب السجاد أو الأقمشة التي تولّد شحنات كهربائية ساكنة.</li>
+        </ol>
     </div>
     """, unsafe_allow_html=True)
