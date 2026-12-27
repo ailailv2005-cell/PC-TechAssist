@@ -8,7 +8,61 @@ st.set_page_config(
     layout="wide"
 )
 
-# تنسيق مخصص يدعم العربية مع جداول قابلة للسحب والتبويبات من اليسار إلى اليمين حسب طلبك
+# بانر تحذير عصري (تحت التجربة والصيانة) في أعلى الواجهة
+st.markdown("""
+    <style>
+        .maintenance-banner {
+            position: relative;
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(245, 158, 11, 0.16));
+            border: 1px solid rgba(251, 191, 36, 0.55);
+            border-right: 5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin: 8px 0 20px 0;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+            backdrop-filter: blur(8px);
+            color: #fef3c7;
+            direction: rtl;
+            text-align: right;
+        }
+        .maintenance-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #fde68a;
+            margin-bottom: 6px;
+        }
+        .maintenance-badge {
+            background: rgba(245, 158, 11, 0.22);
+            border: 1px solid rgba(253, 230, 138, 0.45);
+            color: #fef08a;
+            font-size: 0.78rem;
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .maintenance-text {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #f3f4f6;
+        }
+    </style>
+
+    <div class="maintenance-banner" role="alert">
+        <div class="maintenance-header">
+            <span>⚠️ تنبيه الصيانة والتجربة</span>
+            <span class="maintenance-badge">BETA / MAINTENANCE</span>
+        </div>
+        <p class="maintenance-text">
+            هذا الموقع حالياً <strong>تحت التجربة والصيانة</strong>، وقد تتغير بعض المزايا أو تظهر أخطاء مؤقتة أثناء التطوير.
+        </p>
+    </div>
+""", unsafe_allow_html=True)
+
+# تنسيق مخصص يدعم العربية مع جداول قابلة للسحب والتبويبات من اليسار إلى اليمين
 st.markdown("""
     <style>
     .stApp {
@@ -137,7 +191,7 @@ with st.sidebar:
     st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
     st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
     st.markdown("---")
-    st.caption("الإصدار: 17.4 (إصلاح الجداول والنموذج)")
+    st.caption("الإصدار: 17.5 (Web3Forms)")
 
 # تبويبات التنقل الرئيسية
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
@@ -332,12 +386,14 @@ with tab4:
     </div>
     """, unsafe_allow_html=True)
 
-# --- 5. الملاحظات والاقتراحات (إرسال مباشر عبر FormSubmit AJAX بدون ظهور كود) ---
+# --- 5. الملاحظات والاقتراحات (Web3Forms) ---
 with tab5:
     st.header("💡 الإبلاغ عن مشكلة أو تقديم اقتراح")
     st.write("أرسل ملاحظتك أو اقترح عطلًا جديدًا ليصل مباشرة إلى بريد المطور:")
 
-    with st.form("formsubmit_contact", clear_on_submit=True):
+    access_key = st.secrets.get("WEB3FORMS_ACCESS_KEY", "")
+
+    with st.form("web3forms_contact", clear_on_submit=True):
         name = st.text_input("👤 الاسم الكامل", placeholder="مثال: منتظر ثامر")
         email = st.text_input("📧 البريد الإلكتروني", placeholder="example@gmail.com")
         message = st.text_area("✍️ تفاصيل الاقتراح أو المشكلة", height=120, placeholder="اكتب وصف العطل أو الاقتراح...")
@@ -346,27 +402,23 @@ with tab5:
     if submitted:
         if not name.strip() or not message.strip():
             st.warning("يرجى إدخال الاسم وتفاصيل الملاحظة.")
+        elif not access_key:
+            st.error("أضف `WEB3FORMS_ACCESS_KEY` في Streamlit Secrets (من موقع web3forms.com مربوط على ailailv2005@gmail.com).")
         else:
             payload = {
-                "name": name.strip(),
+                "access_key": access_key,
+                "subject": "رسالة جديدة من منصة بي سي تاك (PC TechAssist)",
+                "from_name": name.strip(),
                 "email": email.strip() or "no-reply@pctechassist.local",
                 "message": message.strip(),
-                "_subject": "رسالة جديدة من منصة بي سي تاك (PC TechAssist)!",
-                "_template": "table",
-                "_captcha": "false",
-                "app_url": "https://pc-techassist-xjghyqzoyhxmlk5cpgs8pf.streamlit.app/",
             }
             try:
-                res = requests.post(
-                    "https://formsubmit.co/ajax/ailailv2005@gmail.com",
-                    json=payload,
-                    headers={"Accept": "application/json"},
-                    timeout=15,
-                )
-                if res.status_code == 200:
+                res = requests.post("https://api.web3forms.com/submit", json=payload, timeout=15)
+                data = res.json() if res.content else {}
+                if res.status_code == 200 and data.get("success"):
                     st.success("✅ تم إرسال رسالتك بنجاح إلى بريد المطور.")
                 else:
-                    st.error(f"تعذر الإرسال (رمز الحالة: {res.status_code}). حاول مرة أخرى.")
+                    st.error(f"تعذر الإرسال: {data.get('message', res.status_code)}")
             except Exception as e:
                 st.error(f"حدث خطأ أثناء الاتصال بالخدمة: {e}")
 
