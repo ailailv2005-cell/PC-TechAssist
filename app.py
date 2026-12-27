@@ -74,34 +74,55 @@ st.markdown("""
         text-align: right;
     }
 
-    /* التبويبات من اليسار إلى اليمين مع تمرير أفقي ناعم */
+    /* التبويبات تبدأ من اليسار حرفياً بدون قص أو تداخل */
     .stTabs [data-baseweb="tab-list"] {
         direction: ltr !important;
         justify-content: flex-start !important;
+        align-items: center !important;
         flex-wrap: nowrap !important;
         overflow-x: auto !important;
+        overflow-y: hidden !important;
         -webkit-overflow-scrolling: touch;
-        gap: 6px;
+        gap: 8px !important;
         background-color: rgba(17, 24, 39, 0.92);
-        padding: 8px;
+        padding: 8px 12px !important;
         border-radius: 12px;
         border: 1px solid rgba(55, 65, 81, 0.6);
         scrollbar-width: none;
+        scroll-padding-left: 12px;
     }
     .stTabs [data-baseweb="tab-list"]::-webkit-scrollbar {
         display: none;
     }
+    .stTabs [data-baseweb="tab-highlight"],
+    .stTabs [data-baseweb="tab-border"] {
+        display: none !important;
+    }
     .stTabs [data-baseweb="tab"] {
         direction: rtl !important;
-        flex: 0 0 auto;
+        unicode-bidi: isolate;
+        flex: 0 0 auto !important;
+        min-width: fit-content !important;
         white-space: nowrap !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
         background-color: #1f2937;
         border-radius: 8px;
-        padding: 8px 14px;
+        padding: 8px 14px !important;
+        margin: 0 !important;
         color: #9ca3af;
         font-weight: 700;
         font-size: 13px;
         border: 1px solid transparent;
+        box-sizing: border-box;
+        scroll-margin-left: 12px;
+    }
+    .stTabs [data-baseweb="tab"] p,
+    .stTabs [data-baseweb="tab"] span {
+        margin: 0 !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
     }
     .stTabs [aria-selected="true"] {
         background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
