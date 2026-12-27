@@ -1,5 +1,4 @@
 import streamlit as st
-import streamlit.components.v1 as components
 
 # إعدادات الصفحة الأساسية
 st.set_page_config(
@@ -25,10 +24,19 @@ st.markdown("""
         padding: 8px;
         border-radius: 12px;
         border: 1px solid rgba(55, 65, 81, 0.5);
-        flex-wrap: wrap;
-        direction: rtl;
+        direction: rtl !important;
+        justify-content: flex-start !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+    .stTabs [data-baseweb="tab-list"]::-webkit-scrollbar {
+        display: none;
     }
     .stTabs [data-baseweb="tab"] {
+        flex: 0 0 auto;
+        white-space: nowrap !important;
         background-color: #1f2937;
         border-radius: 8px;
         padding: 8px 14px;
@@ -112,7 +120,7 @@ with st.sidebar:
     st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
     st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
     st.markdown("---")
-    st.caption("الإصدار: 17.1 (النسخة العربية المستقرة)")
+    st.caption("الإصدار: 17.3 (النسخة العربية المستقرة)")
 
 # تبويبات التنقل الرئيسية
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
@@ -126,7 +134,10 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 
 # --- 1. الرئيسية ---
 with tab1:
-    st.title("⚡ منصة بي سي تاك (PC TechAssist)")
+    st.markdown(
+        '<h1 style="margin-bottom: 6px;">⚡ منصة بي سي تاك <span dir="ltr" style="unicode-bidi: isolate;">(PC TechAssist)</span></h1>',
+        unsafe_allow_html=True,
+    )
     st.subheader("نظام إدارة ورش الصيانة وتشخيص الأعطال العتادية والبرمجية بالذكاء الاصطناعي")
     
     st.markdown("""
@@ -232,90 +243,38 @@ with tab4:
 | **بطاريات CR2032 CMOS** | صيانة عامة | 25 | 10 | 🟢 متوفر |
     """)
 
-# --- 5. الملاحظات والاقتراحات ---
+# --- 5. الملاحظات والاقتراحات (مربوط مع FormSubmit) ---
 with tab5:
     st.header("💡 الإبلاغ عن مشكلة أو تقديم اقتراح")
-    st.write("اكتب ملاحظتك أو بلّغ عن مشكلة عتادية جديدة لإرسالها مباشرة إلى المطور:")
+    st.write("أرسل ملاحظتك أو اقترح عطلًا جديدًا ليصل مباشرة إلى بريد المطور:")
 
-    components.html("""
-    <!DOCTYPE html>
-    <html lang="ar" dir="rtl">
-    <head>
-        <meta charset="UTF-8">
-        <style>
-            body {
-                background-color: transparent;
-                color: #f3f4f6;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
-                margin: 0;
-                padding: 5px;
-                direction: rtl;
-                text-align: right;
-            }
-            .form-group {
-                margin-bottom: 12px;
-            }
-            label {
-                display: block;
-                margin-bottom: 5px;
-                font-weight: bold;
-                color: #f3f4f6;
-                font-size: 14px;
-            }
-            input, textarea {
-                width: 100%;
-                padding: 10px;
-                border-radius: 8px;
-                border: 1px solid #374151;
-                background: #1f2937;
-                color: white;
-                box-sizing: border-box;
-                font-size: 14px;
-                direction: rtl;
-                text-align: right;
-            }
-            button {
-                background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-                color: white;
-                font-weight: bold;
-                padding: 12px 24px;
-                border: none;
-                border-radius: 10px;
-                cursor: pointer;
-                width: 100%;
-                font-size: 15px;
-                box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-            }
-            button:hover {
-                opacity: 0.95;
-            }
-        </style>
-    </head>
-    <body>
-        <form action="https://formsubmit.co/ailailv2005@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="رسالة جديدة من ورشة بي سي تاك!">
-            <input type="hidden" name="_captcha" value="false">
-            
-            <div class="form-group">
-                <label>👤 الاسم الكامل:</label>
-                <input type="text" name="name" required placeholder="أدخل اسمك هنا...">
-            </div>
-            
-            <div class="form-group">
-                <label>📧 البريد الإلكتروني:</label>
-                <input type="email" name="email" required placeholder="example@gmail.com" style="direction: ltr; text-align: right;">
-            </div>
-            
-            <div class="form-group">
-                <label>✍️ تفاصيل الاقتراح أو المشكلة:</label>
-                <textarea name="message" required rows="3" placeholder="اكتب اقتراحك أو وصف المشكلة العتادية هنا..."></textarea>
-            </div>
-            
-            <button type="submit">📤 إرسال إلى المطور</button>
-        </form>
-    </body>
-    </html>
-    """, height=340)
+    contact_form = """
+    <form action="https://formsubmit.co/ailailv2005@gmail.com" method="POST" target="_blank" style="direction: rtl; text-align: right; background: rgba(31, 41, 55, 0.7); padding: 20px; border-radius: 12px; border: 1px solid #3b82f6;">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_subject" value="رسالة جديدة من منصة بي سي تاك (PC TechAssist)!">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="app_url" value="https://pc-techassist-xjghyqzoyhxmlk5cpgs8pf.streamlit.app/">
+
+        <label style="color: #93c5fd; font-weight: bold; display: block; margin-bottom: 5px;">👤 الاسم الكامل:</label>
+        <input type="text" name="name" placeholder="مثال: منتظر ثامر" required
+               style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #4b5563; background-color: #111827; color: white; box-sizing: border-box;">
+
+        <label style="color: #93c5fd; font-weight: bold; display: block; margin-bottom: 5px;">📧 البريد الإلكتروني:</label>
+        <input type="email" name="email" placeholder="example@gmail.com" required
+               style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #4b5563; background-color: #111827; color: white; box-sizing: border-box;">
+
+        <label style="color: #93c5fd; font-weight: bold; display: block; margin-bottom: 5px;">✍️ تفاصيل الاقتراح أو المشكلة:</label>
+        <textarea name="message" placeholder="اكتب وصف العطل أو الاقتراح..." required rows="4"
+                  style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #4b5563; background-color: #111827; color: white; box-sizing: border-box;"></textarea>
+
+        <button type="submit"
+                style="width: 100%; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; padding: 12px; border: none; border-radius: 10px; font-weight: bold; font-size: 16px; cursor: pointer;">
+            📤 إرسال الملاحظة إلى المطور
+        </button>
+    </form>
+    """
+    st.markdown(contact_form, unsafe_allow_html=True)
+    st.caption("ℹ️ عند الضغط على إرسال، سيفتح تبويب جديد لتأكيد الإرسال مباشرة إلى البريد الإلكتروني.")
 
 # --- 6. السلامة الكهربائية ---
 with tab6:
