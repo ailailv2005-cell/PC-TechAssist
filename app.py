@@ -1,19 +1,21 @@
 import streamlit as st
 import streamlit.components.v1 as components
 
-# Basic Page Configuration
+# إعدادات الصفحة الأساسية
 st.set_page_config(
-    page_title="PC TechAssist",
+    page_title="بي سي تاك - المساعد الذكي",
     page_icon="⚡",
     layout="wide"
 )
 
-# Professional Custom Styling
+# تنسيق مخصص مع دعم كامل للغة العربية (RTL)
 st.markdown("""
     <style>
     .stApp {
         background: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
         color: #f3f4f6;
+        direction: rtl;
+        text-align: right;
     }
     .stTabs [data-baseweb="tab-list"] {
         gap: 6px;
@@ -21,6 +23,7 @@ st.markdown("""
         padding: 8px;
         border-radius: 12px;
         border: 1px solid rgba(55, 65, 81, 0.5);
+        direction: rtl;
     }
     .stTabs [data-baseweb="tab"] {
         background-color: #1f2937;
@@ -74,155 +77,169 @@ st.markdown("""
     }
     [data-testid="stSidebar"] {
         background-color: #0d1322;
-        border-right: 1px solid #1f2937;
+        border-left: 1px solid #1f2937;
+        direction: rtl;
+        text-align: right;
+    }
+    table {
+        direction: rtl;
+        text-align: right;
+        width: 100%;
+    }
+    th, td {
+        text-align: right !important;
     }
     </style>
 """, unsafe_allow_html=True)
 
-# Sidebar
+# الشريط الجانبي
 with st.sidebar:
-    st.markdown("### ⚙️ Control Panel")
-    st.info("Workshop Management & Hardware Engineering Diagnostics.")
+    st.markdown("### ⚙️ لوحة التحكم")
+    st.info("نظام إدارة ورش الصيانة وتشخيص أعطال الحاسوب الهندسي.")
     st.markdown("---")
-    st.markdown("👨‍💻 **Developer:** Montazer Thamer Yousif")
-    st.markdown("🏫 **Major:** Computer Assembly & Maintenance")
-    st.markdown("📚 **Institution:** Al-Muthanna Evening Vocational Preparatory School")
+    st.markdown("👨‍💻 **المطور:** منتظر ثامر يوسف")
+    st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
+    st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
     st.markdown("---")
-    st.caption("Version: 17.0 (Stable English Release)")
+    st.caption("الإصدار: 17.0 (النسخة العربية المستقرة)")
 
-# Main Navigation Tabs
+# تبويبات التنقل الرئيسية
 tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
-    "🚀 Dashboard", 
-    "🛠️ Hardware Diagnostics", 
-    "📋 Workshop Tickets", 
-    "📦 Spare Parts", 
-    "💡 Feedback & Suggestions",
-    "⚡ ESD Safety"
+    "🚀 الرئيسية", 
+    "🛠️ تشخيص الأعطال", 
+    "📋 تذاكر الورشة", 
+    "📦 قطع الغيار", 
+    "💡 الملاحظات والاقتراحات",
+    "⚡ السلامة الكهربائية (ESD)"
 ])
 
-# --- 1. Dashboard ---
+# --- 1. الرئيسية ---
 with tab1:
-    st.title("⚡ PC TechAssist Platform")
-    st.subheader("Maintenance Workshop Management & Hardware Engineering Diagnostics System")
+    st.title("⚡ منصة بي سي تاك (PC TechAssist)")
+    st.subheader("نظام إدارة ورش الصيانة وتشخيص الأعطال العتادية والبرمجية بالذكاء الاصطناعي")
     
     st.markdown("""
     <div class="cyber-card">
-        <h3 style="color: #93c5fd; margin-bottom: 10px;">🚀 Engineered & Developed By</h3>
-        <h1 style="color: #60a5fa; text-shadow: 0 0 15px rgba(96, 165, 250, 0.5); margin: 10px 0;">Montazer Thamer Yousif</h1>
-        <p style="color: #9ca3af; font-size: 1.1em;"><b>Specialization:</b> Computer Assembly & Maintenance | Al-Muthanna Vocational School</p>
+        <h3 style="color: #93c5fd; margin-bottom: 10px;">🚀 تصميم وتطوير</h3>
+        <h1 style="color: #60a5fa; text-shadow: 0 0 15px rgba(96, 165, 250, 0.5); margin: 10px 0;">
+            منتظر ثامر يوسف <span style="color: #cbd5e1; font-size: 0.55em; font-weight: 600;">— إعدادية المثنى المهنية المسائية</span>
+        </h1>
+        <p style="color: #9ca3af; font-size: 1.1em;"><b>التخصص:</b> تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</p>
     </div>
     """, unsafe_allow_html=True)
     
-    st.markdown("### 📊 Workshop Performance Overview (Live Stats)")
+    st.markdown("### 📊 نظرة عامة على أداء الورشة (إحصائيات مباشرة)")
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.markdown('<div class="metric-card"><h4 style="color:#60a5fa; margin:0;">Devices in Repair</h4><h2 style="color:white; margin:10px 0 0 0;">8</h2></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h4 style="color:#60a5fa; margin:0;">أجهزة قيد الصيانة</h4><h2 style="color:white; margin:10px 0 0 0;">8</h2></div>', unsafe_allow_html=True)
     with col2:
-        st.markdown('<div class="metric-card"><h4 style="color:#34d399; margin:0;">Completed Tickets</h4><h2 style="color:white; margin:10px 0 0 0;">42</h2></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h4 style="color:#34d399; margin:0;">تذاكر مكتملة</h4><h2 style="color:white; margin:10px 0 0 0;">42</h2></div>', unsafe_allow_html=True)
     with col3:
-        st.markdown('<div class="metric-card"><h4 style="color:#fbbf24; margin:0;">Success Rate</h4><h2 style="color:white; margin:10px 0 0 0;">98.5%</h2></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h4 style="color:#fbbf24; margin:0;">نسبة النجاح</h4><h2 style="color:white; margin:10px 0 0 0;">98.5%</h2></div>', unsafe_allow_html=True)
     with col4:
-        st.markdown('<div class="metric-card"><h4 style="color:#f87171; margin:0;">Low Stock Parts</h4><h2 style="color:white; margin:10px 0 0 0;">2</h2></div>', unsafe_allow_html=True)
+        st.markdown('<div class="metric-card"><h4 style="color:#f87171; margin:0;">قطع أوشكت على النفاد</h4><h2 style="color:white; margin:10px 0 0 0;">2</h2></div>', unsafe_allow_html=True)
 
-# --- 2. Live Hardware Diagnostics ---
+# --- 2. تشخيص الأعطال المباشر ---
 with tab2:
-    st.header("🛠️ Advanced Hardware Diagnostics Station")
-    st.write("Select the target hardware component and the observed symptom to generate immediate troubleshooting steps:")
+    st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
+    st.write("اختر القطعة المستهدفة والعَرَض الظاهر للحصول على خطوات فحص ومعالجة فورية:")
     
     col1, col2 = st.columns(2)
     with col1:
         component = st.selectbox(
-            "Select Target Hardware Component:",
+            "اختر القطعة العتادية المستهدفة:",
             [
-                "Random Access Memory (RAM)",
-                "Processor (CPU) & Cooling Heatsink",
-                "Power Supply Unit (PSU)",
-                "Graphics Card (GPU)",
-                "Motherboard",
-                "Storage Drives (HDD / SSD)",
-                "System Battery & Clock (CMOS / BIOS)"
+                "الذاكرة العشوائية (RAM)",
+                "المعالج (CPU) ومبرد الحرارة",
+                "وحدة تزويد الطاقة (PSU)",
+                "بطاقة الرسوميات (GPU)",
+                "اللوحة الأم (Motherboard)",
+                "وحدات التخزين (HDD / SSD)",
+                "بطارية النظام وإعدادات (CMOS / BIOS)"
             ]
         )
     with col2:
         symptom = st.selectbox(
-            "Observed Problem / Symptom:",
+            "المشكلة أو العَرَض الظاهر:",
             [
-                "No boot or intermittent POST beeps",
-                "Complete power loss and fans not spinning",
-                "Sudden overheating and automatic thermal shutdown",
-                "Black screen with no video output",
-                "Operating system fails to detect storage drive",
-                "Frequent random system reboots",
-                "Blue Screen of Death (BSOD) during startup"
+                "عدم الإقلاع أو سماع صفارات إنذار (POST Beeps)",
+                "فقدان كامل للطاقة وعدم دوران المراوح",
+                "ارتفاع مفاجئ في الحرارة وإيقاف تشغيل تلقائي",
+                "شاشة سوداء مع عدم وجود إشارة عرض",
+                "فشل نظام التشغيل في التعرف على وحدة التخزين",
+                "إعادة تشغيل عشوائية ومتكررة للنظام",
+                "ظهور شاشة الموت الزرقاء (BSOD) عند بدء التشغيل"
             ]
         )
 
-    if st.button("🚀 Run Instant Engineering Diagnostics"):
+    if st.button("🚀 تشغيل التشخيص الهندسي الفوري"):
         st.markdown(f"""
-            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; padding: 20px; border-radius: 12px; margin-top: 15px;">
-            <h3 style="color: #34d399; margin-top: 0;">✅ Field Diagnostic Results for ({component} — Symptom: {symptom}):</h3>
+            <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid #10b981; padding: 20px; border-radius: 12px; margin-top: 15px; direction: rtl; text-align: right;">
+            <h3 style="color: #34d399; margin-top: 0;">✅ نتائج التشخيص الميداني لـ ({component} — العَرَض: {symptom}):</h3>
             """, unsafe_allow_html=True)
         
         if "RAM" in component:
-            st.markdown("1. **Remove Memory Modules:** Disconnect power completely and carefully unclip the RAM sticks from their slots.<br>2. **Clean Gold Contacts:** Gently clean the gold contact pins with a soft rubber eraser to remove oxidation.<br>3. **Reseat Modules:** Reinstall the sticks in alternative DIMM slots and ensure the locking latches click firmly into place.")
+            st.markdown("1. **إخراج شرائح الذاكرة:** افصل الطاقة بالكامل وفك شرائح الرام (RAM) بحذر من منافذها.<br>2. **تنظيف الأسنان الذهبية:** نظّف نقاط التلامس الذهبية برفق باستخدام ممحاة ناعمة لإزالة الأكسدة.<br>3. **إعادة التثبيت:** أعد تركيب الشرائح في منافذ بديلة وتأكد من سماع صوت إحكام القفل.", unsafe_allow_html=True)
         elif "CPU" in component:
-            st.markdown("1. **CPU Fan Connection:** Verify that the fan cable is securely plugged into the `CPU_FAN` header and spins freely.<br>2. **Thermal Paste Check:** Inspect the thermal compound between the CPU and heatsink; clean and reapply if dried out.<br>3. **Heatsink Mounting:** Ensure even mounting pressure across the processor's Integrated Heat Spreader (IHS).")
-        elif "Power" in component:
-            st.markdown("1. **Main Power Cables:** Inspect the power cord and verify that the 24-pin ATX and 8-pin EPS connectors are firmly seated.<br>2. **Front Panel Connectors:** Check the motherboard `F_PANEL` power switch pins for proper connection.<br>3. **Power Source Verification:** Test the wall outlet, surge protector, and PSU switch/fuse integrity.")
+            st.markdown("1. **توصيل مروحة المعالج:** تأكد من تثبيت كابل المروحة في منفذ `CPU_FAN` ودورانها بحرية.<br>2. **فحص المعجون الحراري:** افحص المعجون الحراري بين المعالج والمشتت؛ نظّفه وأعد وضعه إذا كان جافاً.<br>3. **تثبيت المشتت:** تأكد من توزيع الضغط بشكل متساوٍ على سطح المعالج.", unsafe_allow_html=True)
+        elif "PSU" in component:
+            st.markdown("1. **كابلات الطاقة الرئيسية:** افحص كابل الكهرباء وتأكد من إحكام توصيل كابل 24-pin ATX وكابل 8-pin EPS.<br>2. **أسلاك اللوحة الأمامية:** تحقق من توصيل أسلاك زر التشغيل في منافذ `F_PANEL` باللوحة الأم.<br>3. **مصدر الكهرباء:** اختبر المقبس الجداري ومنظم الجهد ومفتاح تشغيل مزود الطاقة.", unsafe_allow_html=True)
         elif "HDD" in component or "SSD" in component:
-            st.markdown("1. **Data & Power Cables:** Ensure both SATA data and SATA power cables are tightly connected (or verify M.2 NVMe screw seating).<br>2. **BIOS Detection:** Reboot into the BIOS/UEFI menu to verify whether the motherboard detects the drive.<br>3. **Bad Sector Scan:** Run diagnostic disk utilities to check drive health (S.M.A.R.T. status) and bad sectors.")
+            st.markdown("1. **كابلات البيانات والطاقة:** تأكد من إحكام توصيل كابلات SATA للبيانات والطاقة (أو تثبيت قرص M.2 NVMe).<br>2. **التعرف في BIOS:** ادخل إلى إعدادات BIOS/UEFI وتأكد من ظهور القرص في اللوحة الأم.<br>3. **فحص القطاعات التالفة:** استخدم أدوات فحص حالة القرص (S.M.A.R.T.) للتأكد من سلامته.", unsafe_allow_html=True)
         elif "CMOS" in component or "BIOS" in component:
-            st.markdown("1. **Battery Voltage Check:** Measure the CR2032 coin-cell battery with a multimeter; it should read approximately 3.0V.<br>2. **Reset BIOS Settings:** Remove the battery for 2 minutes or bridge the `CLR_CMOS` jumper to clear corrupted settings.<br>3. **Firmware Stability:** Check if a BIOS update is required to resolve hardware compatibility issues.")
+            st.markdown("1. **فحص جهد البطارية:** قِس جهد بطارية CR2032 بجهاز القياس (الملتيميتر)؛ يجب أن يكون قريباً من 3.0 فولت.<br>2. **إعادة ضبط BIOS:** أخرج البطارية لمدة دقيقتين أو استخدم جمبر `CLR_CMOS` لمسح الإعدادات الخاطئة.<br>3. **تحديث النظام الأساسي:** تحقق مما إذا كان هناك تحديث ضروري للـ BIOS لحل تعارض العتاد.", unsafe_allow_html=True)
         else:
-            st.markdown("1. **Full Visual Inspection:** Check display cables (HDMI/DP) and verify GPU seating in the PCIe slot.<br>2. **Thermal Monitoring:** Monitor component temperatures under load to rule out thermal throttling.<br>3. **Short-Circuit Check:** Ensure proper motherboard standoff placement inside the PC case to prevent electrical shorts.")
+            st.markdown("1. **الفحص البصري الكامل:** افحص كابلات الشاشة (HDMI/DP) وتأكد من تثبيت كارت الشاشة جيداً في منفذ PCIe.<br>2. **مراقبة الحرارة:** راقب درجات حرارة القطع تحت الضغط لاستبعاد الاختناق الحراري.<br>3. **فحص التماس الكهربائي:** تأكد من وجود قواعد التثبيت (Standoffs) بشكل صحيح أسفل اللوحة الأم لمنع أي قصر كهربائي.", unsafe_allow_html=True)
         
         st.markdown("</div>", unsafe_allow_html=True)
         st.balloons()
 
-# --- 3. Workshop Tickets Management ---
+# --- 3. إدارة تذاكر الورشة ---
 with tab3:
-    st.header("📋 Maintenance & Repair Work Orders (Workshop Tickets)")
-    st.write("Track incoming client devices and active repair statuses in the workshop:")
+    st.header("📋 أوامر عمل الصيانة والإصلاح (تذاكر الورشة)")
+    st.write("متابعة الأجهزة الواردة وحالات الإصلاح النشطة داخل الورشة:")
     
     st.markdown("""
-    | Ticket ID | Client Name | Device Type | Reported Issue | Current Status | Assigned Technician |
-    | :--- | :--- | :--- | :--- | :--- | :--- |
-    | **#WRK-101** | Ahmed Ali | HP ProBook Laptop | No power and fails to boot | 🔄 Under Inspection | Montazer Thamer |
-    | **#WRK-102** | Karrar Mohammed | Custom PC Desktop | Black screen with POST beeps | ⏳ Awaiting Parts | Workshop Tech |
-    | **#WRK-103** | Mustafa Hassan | Dell OptiPlex | Frequent random restarts | ✅ Repaired | Montazer Thamer |
-    """, unsafe_allow_html=True)
+| رقم التذكرة | اسم العميل | نوع الجهاز | العطل المبلغ عنه | الحالة الحالية | الفني المسؤول |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **#WRK-101** | أحمد علي | حاسوب محمول HP ProBook | لا يعمل ولا يقلع | 🔄 قيد الفحص | منتظر ثامر |
+| **#WRK-102** | كرار محمد | حاسوب مكتبي مجمّع | شاشة سوداء مع صفارات إنذار | ⏳ بانتظار قطع غيار | فني الورشة |
+| **#WRK-103** | مصطفى حسن | حاسوب مكتبي Dell OptiPlex | إعادة تشغيل عشوائية متكررة | ✅ تم الإصلاح | منتظر ثامر |
+    """)
 
-# --- 4. Spare Parts Inventory ---
+# --- 4. مخزون قطع الغيار ---
 with tab4:
-    st.header("📦 Spare Parts Inventory Management")
-    st.write("Monitor available hardware components and consumable supplies in the workshop:")
+    st.header("📦 إدارة مخزون قطع الغيار")
+    st.write("مراقبة المكونات العتادية والمواد الاستهلاكية المتوفرة في الورشة:")
     
     st.markdown("""
-    | Spare Part / Component | Category | Available Qty | Low-Stock Threshold | Status |
-    | :--- | :--- | :--- | :--- | :--- |
-    | **Arctic MX-4 Thermal Paste** | Consumables | 15 | 5 | 🟢 In Stock |
-    | **8GB DDR4 RAM Modules** | Internal Hardware | 6 | 2 | 🟢 In Stock |
-    | **500W Power Supply (PSU)** | Power | 2 | 3 | ⚠️ Low Stock |
-    | **CR2032 CMOS Batteries** | General Maintenance | 25 | 10 | 🟢 In Stock |
-    """, unsafe_allow_html=True)
+| قطعة الغيار / المكون | الفئة | الكمية المتوفرة | حد التنبيه الأدنى | الحالة |
+| :--- | :--- | :--- | :--- | :--- |
+| **معجون حراري Arctic MX-4** | مواد استهلاكية | 15 | 5 | 🟢 متوفر |
+| **شرائح ذاكرة 8GB DDR4 RAM** | مكونات داخلية | 6 | 2 | 🟢 متوفر |
+| **مزود طاقة 500W (PSU)** | الطاقة | 2 | 3 | ⚠️ كمية منخفضة |
+| **بطاريات CR2032 CMOS** | صيانة عامة | 25 | 10 | 🟢 متوفر |
+    """)
 
-# --- 5. Feedback & Suggestions ---
+# --- 5. الملاحظات والاقتراحات ---
 with tab5:
-    st.header("💡 Report an Issue or Submit a Feature Suggestion")
-    st.write("Write your feedback or report a new hardware issue to send directly to the developer:")
+    st.header("💡 الإبلاغ عن مشكلة أو تقديم اقتراح")
+    st.write("اكتب ملاحظتك أو بلّغ عن مشكلة عتادية جديدة لإرسالها مباشرة إلى المطور:")
 
     components.html("""
     <!DOCTYPE html>
-    <html lang="en">
+    <html lang="ar" dir="rtl">
     <head>
         <meta charset="UTF-8">
         <style>
             body {
                 background-color: transparent;
                 color: #f3f4f6;
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
                 margin: 0;
                 padding: 5px;
+                direction: rtl;
+                text-align: right;
             }
             .form-group {
                 margin-bottom: 12px;
@@ -243,6 +260,8 @@ with tab5:
                 color: white;
                 box-sizing: border-box;
                 font-size: 14px;
+                direction: rtl;
+                text-align: right;
             }
             button {
                 background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -263,41 +282,40 @@ with tab5:
     </head>
     <body>
         <form action="https://formsubmit.co/ailailv2005@gmail.com" method="POST">
-            <input type="hidden" name="_subject" value="New Message from PC TechAssist Workshop!">
+            <input type="hidden" name="_subject" value="رسالة جديدة من ورشة بي سي تاك!">
             <input type="hidden" name="_captcha" value="false">
             
             <div class="form-group">
-                <label>👤 Your Name:</label>
-                <input type="text" name="name" required placeholder="Enter your name...">
+                <label>👤 الاسم الكامل:</label>
+                <input type="text" name="name" required placeholder="أدخل اسمك هنا...">
             </div>
             
             <div class="form-group">
-                <label>📧 Your Email:</label>
-                <input type="email" name="email" required placeholder="example@gmail.com">
+                <label>📧 البريد الإلكتروني:</label>
+                <input type="email" name="email" required placeholder="example@gmail.com" style="direction: ltr; text-align: right;">
             </div>
             
             <div class="form-group">
-                <label>✍️ Suggestion or Issue Details:</label>
-                <textarea name="message" required rows="3" placeholder="Describe your suggestion or hardware issue here..."></textarea>
+                <label>✍️ تفاصيل الاقتراح أو المشكلة:</label>
+                <textarea name="message" required rows="3" placeholder="اكتب اقتراحك أو وصف المشكلة العتادية هنا..."></textarea>
             </div>
             
-            <button type="submit">📤 Send to Developer</button>
+            <button type="submit">📤 إرسال إلى المطور</button>
         </form>
     </body>
     </html>
     """, height=340)
 
-# --- 6. ESD Safety ---
+# --- 6. السلامة الكهربائية ---
 with tab6:
-    st.header("⚡ Electrostatic Discharge (ESD) Safety Protocols")
+    st.header("⚡ إجراءات السلامة من التفريغ الكهروستاتيكي (ESD)")
     st.markdown("""
-    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; padding: 20px; border-radius: 12px; color: #fca5a5;">
-    <h3>⚠️ Critical Engineering Safety Guidelines for Hardware Protection:</h3>
+    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid #ef4444; padding: 20px; border-radius: 12px; color: #fca5a5; direction: rtl; text-align: right;">
+    <h3>⚠️ إرشادات السلامة الهندسية الحرجة لحماية القطع:</h3>
     <ol>
-        <li><b>Grounding & Discharge:</b> Always wear an ESD wrist strap or touch an unpainted grounded metal surface before handling sensitive circuit boards.</li>
-        <li><b>Complete Power Disconnect:</b> Unplug the main AC power cable from the wall outlet and discharge residual capacitors before opening the chassis.</li>
-        <li><b>Insulated Tools & Workspace:</b> Use insulated screwdrivers and work on an anti-static mat; avoid carpeted or fabric surfaces that generate static electricity.</li>
+        <li><b>التأريض والتفريغ:</b> احرص دائماً على ارتداء سوار التأريض (ESD Wrist Strap) أو لمس سطح معدني مؤرض غير مطلي قبل التعامل مع اللوحات الإلكترونية الحساسة.</li>
+        <li><b>فصل الطاقة بالكامل:</b> افصل كابل الكهرباء الرئيسي من المقبس الجداري وفرّغ الشحنات المتبقية في المكثفات قبل فتح صندوق الحاسوب.</li>
+        <li><b>الأدوات المعزولة ومساحة العمل:</b> استخدم مفكات معزولة واعمل على بساط مضاد للكهرباء الساكنة؛ وتجنب السجاد أو الأقمشة التي تولّد شحنات كهربائية ساكنة.</li>
     </ol>
     </div>
     """, unsafe_allow_html=True)
-    
