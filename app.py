@@ -20,14 +20,18 @@ st.markdown("""
             padding: 16px 20px;
             margin: 8px 0 20px 0;
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-            backdrop-filter: blur(8px);
             color: #fef3c7;
             direction: rtl;
             text-align: right;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-wrap: break-word;
         }
         .maintenance-header {
             display: flex;
             align-items: center;
+            flex-wrap: wrap;
             gap: 10px;
             font-weight: 700;
             font-size: 1.05rem;
@@ -62,9 +66,19 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
-# تنسيق مخصص يدعم العربية مع تبويبات من اليسار إلى اليمين بدون قص أو تداخل
+# تنسيق مخصص يدعم العربية مع منع التمدد الأفقي وتبويبات من اليسار إلى اليمين بدون قص
 st.markdown("""
     <style>
+    html,
+    body,
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    .main,
+    .block-container {
+        max-width: 100vw !important;
+        overflow-x: clip !important;
+        box-sizing: border-box !important;
+    }
     .stApp {
         background: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
         color: #f3f4f6;
@@ -97,6 +111,7 @@ st.markdown("""
         border-radius: 12px;
         border: 1px solid rgba(55, 65, 81, 0.6);
         border-bottom: none !important;
+        box-shadow: none !important;
         scrollbar-width: none;
         scroll-padding-left: 12px;
     }
@@ -105,6 +120,11 @@ st.markdown("""
     }
     .stTabs [data-baseweb="tab-highlight"],
     .stTabs [data-baseweb="tab-border"] {
+        display: none !important;
+    }
+    [data-testid="stTabs"] [data-testid="scroll-button"],
+    [data-testid="stTabs"] button[kind="header"],
+    [data-testid="stTabs"] button[aria-label*="scroll"] {
         display: none !important;
     }
     .stTabs [data-baseweb="tab"] {
@@ -124,6 +144,7 @@ st.markdown("""
         font-weight: 700;
         font-size: 13px;
         border: 1px solid transparent !important;
+        box-shadow: none !important;
         box-sizing: border-box;
         scroll-margin-left: 12px;
     }
@@ -148,6 +169,10 @@ st.markdown("""
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
         margin-bottom: 20px;
         direction: rtl;
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        overflow-wrap: break-word;
     }
 
     .stButton>button, .stFormSubmitButton>button {
