@@ -62,7 +62,7 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
-# تنسيق مخصص يدعم العربية مع جداول قابلة للسحب والتبويبات من اليسار إلى اليمين
+# تنسيق مخصص يدعم العربية مع تبويبات من اليسار إلى اليمين بدون قص أو تداخل
 st.markdown("""
     <style>
     .stApp {
@@ -149,55 +149,6 @@ st.markdown("""
         margin-bottom: 20px;
         direction: rtl;
     }
-    .metric-card {
-        background: rgba(31, 41, 55, 0.65);
-        border: 1px solid rgba(59, 130, 246, 0.35);
-        padding: 15px;
-        border-radius: 12px;
-        text-align: center;
-        direction: rtl;
-        margin-bottom: 10px;
-    }
-
-    /* تحسين توزيع البطاقات على الموبايل */
-    @media (max-width: 768px) {
-        .metric-card h4 {
-            font-size: 0.95rem;
-        }
-        .metric-card h2 {
-            font-size: 1.6rem;
-        }
-    }
-
-    /* جداول RTL قابلة للسحب الأفقي بدون تقطيع الأسماء أو الأكواد */
-    .table-wrap {
-        width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        border-radius: 12px;
-        border: 1px solid rgba(55, 65, 81, 0.7);
-        background: rgba(17, 24, 39, 0.75);
-        margin-top: 10px;
-    }
-    .table-wrap table {
-        width: 100%;
-        border-collapse: collapse;
-        direction: rtl;
-        text-align: right;
-        min-width: 640px;
-    }
-    .table-wrap th, .table-wrap td {
-        padding: 12px 14px;
-        border-bottom: 1px solid rgba(55, 65, 81, 0.5);
-        white-space: nowrap !important;
-        text-align: right !important;
-        vertical-align: middle;
-    }
-    .table-wrap th {
-        background: rgba(30, 41, 59, 0.95);
-        color: #93c5fd;
-        font-weight: 700;
-    }
 
     .stButton>button, .stFormSubmitButton>button {
         background: linear-gradient(135deg, #10b981 0%, #059669 100%);
@@ -226,7 +177,7 @@ st.markdown("""
 # الشريط الجانبي
 with st.sidebar:
     st.markdown("### ⚙️ لوحة التحكم")
-    st.info("نظام إدارة ورش الصيانة وتشخيص أعطال الحاسوب الهندسي.")
+    st.info("نظام تشخيص أعطال الحاسوب الهندسي ومساعدة الطلبة.")
     st.markdown("---")
     st.markdown("👨‍💻 **المطور:** منتظر ثامر يوسف")
     st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
@@ -235,11 +186,9 @@ with st.sidebar:
     st.caption("الإصدار: 17.5 (Web3Forms)")
 
 # تبويبات التنقل الرئيسية
-tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
+tab1, tab2, tab3, tab4 = st.tabs([
     "🚀 الرئيسية",
     "🛠️ تشخيص الأعطال",
-    "📋 تذاكر الورشة",
-    "📦 قطع الغيار",
     "💡 الملاحظات والاقتراحات",
     "⚡ السلامة الكهربائية (ESD)"
 ])
@@ -247,10 +196,10 @@ tab1, tab2, tab3, tab4, tab5, tab6 = st.tabs([
 # --- 1. الرئيسية ---
 with tab1:
     st.markdown(
-        '<h1 style="margin-bottom: 6px;">⚡ منصة بي سي تاك <span dir="ltr" style="unicode-bidi: isolate;">(PC TechAssist)</span></h1>',
+        '<h1 style="margin-bottom: 6px; font-size: clamp(1.5rem, 5vw, 2.5rem);">⚡ منصة بي سي تاك <span dir="ltr" style="unicode-bidi: isolate;">(PC TechAssist)</span></h1>',
         unsafe_allow_html=True,
     )
-    st.subheader("نظام إدارة ورش الصيانة وتشخيص الأعطال العتادية والبرمجية بالذكاء الاصطناعي")
+    st.subheader("نظام إدارة ورش الصيانة وتشخيص الأعطال العتادية والبرمجية")
 
     st.markdown("""
     <div class="cyber-card">
@@ -261,17 +210,6 @@ with tab1:
         <p style="color: #9ca3af; font-size: 1.05em;"><b>التخصص:</b> تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</p>
     </div>
     """, unsafe_allow_html=True)
-
-    st.markdown("### 📊 نظرة عامة على أداء الورشة (إحصائيات مباشرة)")
-    col1, col2, col3, col4 = st.columns(4)
-    with col1:
-        st.markdown('<div class="metric-card"><h4 style="color:#60a5fa; margin:0;">أجهزة قيد الصيانة</h4><h2 style="color:white; margin:10px 0 0 0;">8</h2></div>', unsafe_allow_html=True)
-    with col2:
-        st.markdown('<div class="metric-card"><h4 style="color:#34d399; margin:0;">تذاكر مكتملة</h4><h2 style="color:white; margin:10px 0 0 0;">42</h2></div>', unsafe_allow_html=True)
-    with col3:
-        st.markdown('<div class="metric-card"><h4 style="color:#fbbf24; margin:0;">نسبة النجاح</h4><h2 style="color:white; margin:10px 0 0 0;">98.5%</h2></div>', unsafe_allow_html=True)
-    with col4:
-        st.markdown('<div class="metric-card"><h4 style="color:#f87171; margin:0;">قطع أوشكت على النفاد</h4><h2 style="color:white; margin:10px 0 0 0;">2</h2></div>', unsafe_allow_html=True)
 
 # --- 2. تشخيص الأعطال المباشر ---
 with tab2:
@@ -328,107 +266,8 @@ with tab2:
         """, unsafe_allow_html=True)
         st.balloons()
 
-# --- 3. إدارة تذاكر الورشة ---
+# --- 3. الملاحظات والاقتراحات (Web3Forms) ---
 with tab3:
-    st.header("📋 أوامر عمل الصيانة والإصلاح (تذاكر الورشة)")
-    st.write("متابعة الأجهزة الواردة وحالات الإصلاح النشطة داخل الورشة (اسحب الجدول أفقياً على الموبايل):")
-
-    st.markdown("""
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>رقم التذكرة</th>
-                    <th>اسم العميل</th>
-                    <th>نوع الجهاز</th>
-                    <th>العطل المبلغ عنه</th>
-                    <th>الحالة الحالية</th>
-                    <th>الفني المسؤول</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><b>#WRK-101</b></td>
-                    <td>أحمد علي</td>
-                    <td>حاسوب محمول HP ProBook</td>
-                    <td>لا يعمل ولا يقلع</td>
-                    <td>🔄 قيد الفحص</td>
-                    <td>منتظر ثامر</td>
-                </tr>
-                <tr>
-                    <td><b>#WRK-102</b></td>
-                    <td>كرار محمد</td>
-                    <td>حاسوب مكتبي مجمّع</td>
-                    <td>شاشة سوداء مع صفارات إنذار</td>
-                    <td>⏳ بانتظار قطع غيار</td>
-                    <td>فني الورشة</td>
-                </tr>
-                <tr>
-                    <td><b>#WRK-103</b></td>
-                    <td>مصطفى حسن</td>
-                    <td>حاسوب مكتبي Dell OptiPlex</td>
-                    <td>إعادة تشغيل عشوائية متكررة</td>
-                    <td>✅ تم الإصلاح</td>
-                    <td>منتظر ثامر</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    """, unsafe_allow_html=True)
-
-# --- 4. مخزون قطع الغيار ---
-with tab4:
-    st.header("📦 إدارة مخزون قطع الغيار")
-    st.write("مراقبة المكونات العتادية والمواد الاستهلاكية المتوفرة في الورشة:")
-
-    st.markdown("""
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>قطعة الغيار / المكون</th>
-                    <th>الفئة</th>
-                    <th>الكمية المتوفرة</th>
-                    <th>حد التنبيه الأدنى</th>
-                    <th>الحالة</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><b>معجون حراري Arctic MX-4</b></td>
-                    <td>مواد استهلاكية</td>
-                    <td>15</td>
-                    <td>5</td>
-                    <td>🟢 متوفر</td>
-                </tr>
-                <tr>
-                    <td><b>شرائح ذاكرة 8GB DDR4 RAM</b></td>
-                    <td>مكونات داخلية</td>
-                    <td>6</td>
-                    <td>2</td>
-                    <td>🟢 متوفر</td>
-                </tr>
-                <tr>
-                    <td><b>مزود طاقة 500W (PSU)</b></td>
-                    <td>الطاقة</td>
-                    <td>2</td>
-                    <td>3</td>
-                    <td>⚠️ كمية منخفضة</td>
-                </tr>
-                <tr>
-                    <td><b>بطاريات CR2032 CMOS</b></td>
-                    <td>صيانة عامة</td>
-                    <td>25</td>
-                    <td>10</td>
-                    <td>🟢 متوفر</td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
-    """, unsafe_allow_html=True)
-
-# --- 5. الملاحظات والاقتراحات (Web3Forms) ---
-with tab5:
     st.header("💡 الإبلاغ عن مشكلة أو تقديم اقتراح")
     st.write("أرسل ملاحظتك أو اقترح عطلًا جديدًا ليصل مباشرة إلى بريد المطور:")
 
@@ -463,8 +302,8 @@ with tab5:
             except Exception as e:
                 st.error(f"حدث خطأ أثناء الاتصال بالخدمة: {e}")
 
-# --- 6. السلامة الكهربائية ---
-with tab6:
+# --- 4. السلامة الكهربائية ---
+with tab4:
     st.header("⚡ إجراءات السلامة من التفريغ الكهروستاتيكي (ESD)")
     st.markdown("""
     <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; padding: 20px; border-radius: 12px; color: #fca5a5; direction: rtl; text-align: right;">
