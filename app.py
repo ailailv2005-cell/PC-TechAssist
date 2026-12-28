@@ -74,7 +74,15 @@ st.markdown("""
         text-align: right;
     }
 
-    /* التبويبات تبدأ من اليسار حرفياً بدون قص أو تداخل */
+    /* إخفاء أيقونات الروابط (🔗) التلقائية بجانب العناوين والنصوص */
+    a.header-anchor,
+    [data-testid="stHeaderActionElements"],
+    .stMarkdown a[href^="#"] {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* التبويبات تبدأ من اليسار حرفياً بدون قص أو تداخل أو خط سفلي زائد */
     .stTabs [data-baseweb="tab-list"] {
         direction: ltr !important;
         justify-content: flex-start !important;
@@ -88,6 +96,7 @@ st.markdown("""
         padding: 8px 12px !important;
         border-radius: 12px;
         border: 1px solid rgba(55, 65, 81, 0.6);
+        border-bottom: none !important;
         scrollbar-width: none;
         scroll-padding-left: 12px;
     }
@@ -114,7 +123,7 @@ st.markdown("""
         color: #9ca3af;
         font-weight: 700;
         font-size: 13px;
-        border: 1px solid transparent;
+        border: 1px solid transparent !important;
         box-sizing: border-box;
         scroll-margin-left: 12px;
     }
@@ -147,6 +156,17 @@ st.markdown("""
         border-radius: 12px;
         text-align: center;
         direction: rtl;
+        margin-bottom: 10px;
+    }
+
+    /* تحسين توزيع البطاقات على الموبايل */
+    @media (max-width: 768px) {
+        .metric-card h4 {
+            font-size: 0.95rem;
+        }
+        .metric-card h2 {
+            font-size: 1.6rem;
+        }
     }
 
     /* جداول RTL قابلة للسحب الأفقي بدون تقطيع الأسماء أو الأكواد */
