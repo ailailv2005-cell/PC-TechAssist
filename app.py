@@ -66,7 +66,7 @@ st.markdown("""
     </div>
 """, unsafe_allow_html=True)
 
-# تنسيق مخصص يدعم العربية مع منع التمدد الأفقي وتبويبات من اليسار إلى اليمين بدون قص
+# تنسيق مخصص يدعم العربية مع منع التمدد الأفقي وشريط تنقل متجاوب على الموبايل
 st.markdown("""
     <style>
     html,
@@ -89,7 +89,6 @@ st.markdown("""
         text-align: right;
     }
 
-    /* إخفاء أيقونات الروابط (🔗) التلقائية بجانب العناوين والنصوص */
     a.header-anchor,
     [data-testid="stHeaderActionElements"],
     .stMarkdown a[href^="#"] {
@@ -97,76 +96,37 @@ st.markdown("""
         visibility: hidden !important;
     }
 
-    /* التبويبات تبدأ من اليسار حرفياً بدون قص أو تداخل أو خط سفلي زائد */
-    [data-testid="stTabs"] {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow: hidden !important;
-    }
-    .stTabs [data-baseweb="tab-list"] {
-        direction: ltr !important;
-        justify-content: flex-start !important;
-        align-items: center !important;
-        flex-wrap: nowrap !important;
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: auto !important;
-        overflow-y: hidden !important;
-        -webkit-overflow-scrolling: touch;
+    /* شريط التنقل الأفقي المتجاوب (بديل st.tabs لتفادي القص والسهم الجانبي) */
+    div[data-testid="stRadio"] > div[role="radiogroup"] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: wrap !important;
         gap: 8px !important;
+        direction: rtl !important;
         background-color: rgba(17, 24, 39, 0.92);
-        padding: 8px 12px !important;
+        padding: 10px !important;
         border-radius: 12px;
         border: 1px solid rgba(55, 65, 81, 0.6);
-        border-bottom: none !important;
-        box-shadow: none !important;
-        scrollbar-width: none;
-        scroll-padding-left: 12px;
+        width: 100% !important;
+        box-sizing: border-box !important;
     }
-    .stTabs [data-baseweb="tab-list"]::-webkit-scrollbar {
-        display: none;
-    }
-    .stTabs [data-baseweb="tab-highlight"],
-    .stTabs [data-baseweb="tab-border"],
-    .stTabs [data-baseweb="tab"]::after,
-    .stTabs [data-baseweb="tab"]::before,
-    [data-testid="stTabs"] [data-testid="scroll-button"],
-    [data-testid="stTabs"] button[kind="header"],
-    [data-testid="stTabs"] button[aria-label*="scroll"] {
-        display: none !important;
-        content: none !important;
-    }
-    .stTabs [data-baseweb="tab"] {
-        direction: rtl !important;
-        unicode-bidi: isolate;
-        flex: 0 0 auto !important;
-        min-width: fit-content !important;
-        white-space: nowrap !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 6px !important;
-        background-color: #1f2937;
-        border-radius: 8px;
+    div[data-testid="stRadio"] label {
+        background-color: #1f2937 !important;
+        color: #d1d5db !important;
         padding: 8px 14px !important;
+        border-radius: 8px !important;
         margin: 0 !important;
-        color: #9ca3af;
-        font-weight: 700;
-        font-size: 13px;
+        cursor: pointer !important;
         border: 1px solid transparent !important;
-        box-shadow: none !important;
-        box-sizing: border-box;
-        scroll-margin-left: 12px;
+        font-weight: 700 !important;
     }
-    .stTabs [data-baseweb="tab"] p,
-    .stTabs [data-baseweb="tab"] span {
-        margin: 0 !important;
-        line-height: 1.2 !important;
-        white-space: nowrap !important;
+    div[data-testid="stRadio"] label > div:first-child {
+        display: none !important;
     }
-    .stTabs [aria-selected="true"] {
+    div[data-testid="stRadio"] label:has(input:checked) {
         background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
         color: #ffffff !important;
-        border: 1px solid #60a5fa !important;
+        border-color: #60a5fa !important;
     }
 
     .cyber-card {
@@ -219,16 +179,22 @@ with st.sidebar:
     st.markdown("---")
     st.caption("الإصدار: 17.5 (Web3Forms)")
 
-# تبويبات التنقل الرئيسية
-tab1, tab2, tab3, tab4 = st.tabs([
+# شريط التنقل الرئيسي
+sections = [
     "🚀 الرئيسية",
     "🛠️ تشخيص الأعطال",
     "💡 الملاحظات والاقتراحات",
     "⚡ السلامة الكهربائية (ESD)"
-])
+]
+active_section = st.radio(
+    "التنقل",
+    sections,
+    horizontal=True,
+    label_visibility="collapsed"
+)
 
 # --- 1. الرئيسية ---
-with tab1:
+if active_section == sections[0]:
     st.markdown(
         '<h1 style="margin-bottom: 6px; font-size: clamp(1.5rem, 5vw, 2.5rem);">⚡ منصة بي سي تاك <span dir="ltr" style="unicode-bidi: isolate;">(PC TechAssist)</span></h1>',
         unsafe_allow_html=True,
@@ -246,7 +212,7 @@ with tab1:
     """, unsafe_allow_html=True)
 
 # --- 2. تشخيص الأعطال المباشر ---
-with tab2:
+elif active_section == sections[1]:
     st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
     st.write("اختر القطعة المستهدفة والعَرَض الظاهر للحصول على خطوات فحص ومعالجة فورية:")
 
@@ -301,7 +267,7 @@ with tab2:
         st.balloons()
 
 # --- 3. الملاحظات والاقتراحات (Web3Forms) ---
-with tab3:
+elif active_section == sections[2]:
     st.header("💡 الإبلاغ عن مشكلة أو تقديم اقتراح")
     st.write("أرسل ملاحظتك أو اقترح عطلًا جديدًا ليصل مباشرة إلى بريد المطور:")
 
@@ -337,7 +303,7 @@ with tab3:
                 st.error(f"حدث خطأ أثناء الاتصال بالخدمة: {e}")
 
 # --- 4. السلامة الكهربائية ---
-with tab4:
+else:
     st.header("⚡ إجراءات السلامة من التفريغ الكهروستاتيكي (ESD)")
     st.markdown("""
     <div style="background: rgba(239, 68, 68, 0.12); border: 1px solid #ef4444; padding: 20px; border-radius: 12px; color: #fca5a5; direction: rtl; text-align: right;">
