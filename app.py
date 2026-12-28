@@ -75,8 +75,9 @@ st.markdown("""
     [data-testid="stAppViewContainer"],
     .main,
     .block-container {
-        max-width: 100vw !important;
-        overflow-x: clip !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow-x: hidden !important;
         box-sizing: border-box !important;
     }
     .stApp {
@@ -97,11 +98,18 @@ st.markdown("""
     }
 
     /* التبويبات تبدأ من اليسار حرفياً بدون قص أو تداخل أو خط سفلي زائد */
+    [data-testid="stTabs"] {
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: hidden !important;
+    }
     .stTabs [data-baseweb="tab-list"] {
         direction: ltr !important;
         justify-content: flex-start !important;
         align-items: center !important;
         flex-wrap: nowrap !important;
+        width: 100% !important;
+        max-width: 100% !important;
         overflow-x: auto !important;
         overflow-y: hidden !important;
         -webkit-overflow-scrolling: touch;
@@ -119,13 +127,14 @@ st.markdown("""
         display: none;
     }
     .stTabs [data-baseweb="tab-highlight"],
-    .stTabs [data-baseweb="tab-border"] {
-        display: none !important;
-    }
+    .stTabs [data-baseweb="tab-border"],
+    .stTabs [data-baseweb="tab"]::after,
+    .stTabs [data-baseweb="tab"]::before,
     [data-testid="stTabs"] [data-testid="scroll-button"],
     [data-testid="stTabs"] button[kind="header"],
     [data-testid="stTabs"] button[aria-label*="scroll"] {
         display: none !important;
+        content: none !important;
     }
     .stTabs [data-baseweb="tab"] {
         direction: rtl !important;
