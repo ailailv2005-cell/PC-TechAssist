@@ -397,27 +397,25 @@ st.markdown(
     "box-shadow:0 0 24px rgba(59,130,246,.22);padding:22px;border-radius:16px;text-align:center;margin:14px 0 20px 0;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
     "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
-    "div[role='radiogroup']{display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important;}"
-    "div[role='radiogroup']>label{background:rgba(15,30,58,.85)!important;border:1px solid rgba(96,165,250,.45)!important;"
-    "border-radius:10px!important;padding:6px 12px!important;margin:0!important;white-space:nowrap!important;}"
     "@media (max-width:640px){h1{font-size:1.75rem!important;}h2{font-size:1.35rem!important;}}"
     "</style>",
     unsafe_allow_html=True,
 )
-
-with st.sidebar:
-    st.markdown("### ⚙️ لوحة التحكم")
-    st.info("نظام تشخيص أعطال الحاسوب الهندسي.")
-    st.markdown("**المطور:** منتظر ثامر يوسف")
-    st.markdown("**التخصص:** تجميع وصيانة الحاسوب")
-    st.markdown("**المؤسسة:** إعدادية المثنى المهنية المسائية")
 
 SEC_HOME = "🚀 الرئيسية"
 SEC_DIAG = "🛠️ تشخيص الأعطال"
 SEC_FEED = "💡 الملاحظات والاقتراحات"
 SEC_ESD = "⚡ السلامة (ESD)"
 
-active = st.radio("التنقل", [SEC_HOME, SEC_DIAG, SEC_FEED, SEC_ESD], horizontal=True, label_visibility="collapsed")
+with st.sidebar:
+    st.markdown("### 🧭 الأقسام")
+    active = st.radio("التنقل", [SEC_HOME, SEC_DIAG, SEC_FEED, SEC_ESD], label_visibility="collapsed")
+    st.divider()
+    st.markdown("### ⚙️ لوحة التحكم")
+    st.info("نظام تشخيص أعطال الحاسوب الهندسي.")
+    st.markdown("**المطور:** منتظر ثامر يوسف")
+    st.markdown("**التخصص:** تجميع وصيانة الحاسوب")
+    st.markdown("**المؤسسة:** إعدادية المثنى المهنية المسائية")
 
 if active == SEC_HOME:
     st.markdown("<h1>⚡ منصة بي سي تاك (PC TechAssist)</h1>", unsafe_allow_html=True)
@@ -572,4 +570,5 @@ else:
         "<li><b>التوثيق:</b> صوّر التوصيلات قبل الفك وأعدها بنفس الترتيب.</li>"
         "</ol>"
         "</div>",
-        unsafe_allow_html=True,)
+        unsafe_allow_html=True,
+    )
