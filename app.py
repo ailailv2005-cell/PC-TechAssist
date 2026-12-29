@@ -322,10 +322,8 @@ FAULTS_DB = {
             "الانتظار وإعادة التشغيل مرة أخرى. | السبب: إتمام التهيئة النهائية. | التحقق: تحسن الاستجابة.",
             "مراجعة التحديثات أو التعريفات المتأثرة. | السبب: عزل التعارض. | التحقق: استقرار النظام.",
         ],
-        "prevention": "أخذ نسخة احتياطية قبل التحديثات الكبرى.",
-    },
-}
-FAULT_SHORTCUTS = {
+        "prevention": "أخذ نسخة احتياطية قبل التحديثات الكبرى.",)
+    FAULT_SHORTCUTS = {
     "ظهور رسالة اتصالك غير خاص (30)": [("Ctrl + Shift + Delete", "حذف الكاش وسجل التصفح."), ("Ctrl + Shift + N", "تصفح خفي.")],
     "الحاسوب لا يعمل نهائياً": [("Win + R -> msinfo32", "توثيق بيانات النظام بعد عودة الطاقة.")],
     "الشاشة سوداء رغم تشغيل الحاسوب": [("Win + R -> dxdiag", "فحص العرض بعد عودة الصورة."), ("Win + R -> devmgmt.msc", "فحص تعريف GPU.")],
@@ -392,18 +390,15 @@ SYMPTOMS_LIST = [
 st.markdown(
     "<style>"
     ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;}"
-    ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:1.2rem!important;}"
+    ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:1rem!important;}"
     ".cyber-card{background:linear-gradient(145deg,#0f1e3a 0%,#0b1324 100%);border:1.5px solid #3b82f6;"
     "box-shadow:0 0 24px rgba(59,130,246,.22);padding:22px;border-radius:16px;text-align:center;margin:14px 0 20px 0;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
     "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
-    ".banner{border:1px solid #f59e0b;border-right:5px solid #f59e0b;border-radius:12px;"
-    "padding:12px 16px;margin-bottom:14px;background:rgba(245,158,11,.14);}"
     "@media (max-width:640px){h1{font-size:1.75rem!important;}h2{font-size:1.35rem!important;}}"
     "</style>",
     unsafe_allow_html=True,
 )
-st.markdown("<div class='banner'><b>⚠️ تنبيه الصيانة:</b> الموقع تحت التجربة والصيانة.</div>", unsafe_allow_html=True)
 
 with st.sidebar:
     st.markdown("### ⚙️ لوحة التحكم")
@@ -428,9 +423,8 @@ if active == SEC_HOME:
         "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
         "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
         "</div>",
-        unsafe_allow_html=True,
-    )
-elif active == SEC_DIAG:
+        unsafe_allow_html=True,)
+        elif active == SEC_DIAG:
     st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
     mode = st.radio(
         "طريقة التشخيص",
