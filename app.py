@@ -397,6 +397,9 @@ st.markdown(
     "box-shadow:0 0 24px rgba(59,130,246,.22);padding:22px;border-radius:16px;text-align:center;margin:14px 0 20px 0;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
     "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
+    "div[role='radiogroup']{display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important;}"
+    "div[role='radiogroup']>label{background:rgba(15,30,58,.85)!important;border:1px solid rgba(96,165,250,.45)!important;"
+    "border-radius:10px!important;padding:6px 12px!important;margin:0!important;white-space:nowrap!important;}"
     "@media (max-width:640px){h1{font-size:1.75rem!important;}h2{font-size:1.35rem!important;}}"
     "</style>",
     unsafe_allow_html=True,
