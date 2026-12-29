@@ -280,160 +280,96 @@ SHORTCUTS_DATA = [
     ("55", "Ctrl + F4", "إغلاق المستند الحالي", "إغلاق المستند أو التبويب الداخلي في البرامج التي تدعم ذلك دون إغلاق البرنامج بالكامل.", "اختصارات مهمة للطلاب"),
 ]
 
-st.markdown(
-    """
-    <style>
-        .maintenance-banner {
-            position: relative;
-            background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(245, 158, 11, 0.16));
-            border: 1px solid rgba(251, 191, 36, 0.55);
-            border-right: 5px solid #f59e0b;
-            border-radius: 14px;
-            padding: 16px 20px;
-            margin: 8px 0 20px 0;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
-            color: #fef3c7;
-            direction: rtl;
-            text-align: right;
-            width: 100%;
-            max-width: 100%;
-            box-sizing: border-box;
-            overflow-wrap: break-word;
-        }
-        .maintenance-header {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-weight: 700;
-            font-size: 1.05rem;
-            color: #fde68a;
-            margin-bottom: 6px;
-        }
-        .maintenance-badge {
-            background: rgba(245, 158, 11, 0.22);
-            border: 1px solid rgba(253, 230, 138, 0.45);
-            color: #fef08a;
-            font-size: 0.78rem;
-            padding: 2px 10px;
-            border-radius: 999px;
-            font-weight: 600;
-        }
-        .maintenance-text {
-            margin: 0;
-            font-size: 0.95rem;
-            line-height: 1.65;
-            color: #f3f4f6;
-        }
-    </style>
+CSS_STYLE = (
+    "<style>"
+    ".maintenance-banner{background:linear-gradient(135deg,rgba(168,85,247,.16),rgba(245,158,11,.16));"
+    "border:1px solid rgba(251,191,36,.55);border-right:5px solid #f59e0b;border-radius:14px;"
+    "padding:16px 20px;margin:8px 0 20px 0;color:#fef3c7;direction:rtl;text-align:right;}"
+    ".maintenance-badge{background:rgba(245,158,11,.22);border:1px solid rgba(253,230,138,.45);"
+    "color:#fef08a;font-size:.78rem;padding:2px 10px;border-radius:999px;font-weight:600;}"
+    "html,body,.stApp,[data-testid='stAppViewContainer'],.main,.block-container{max-width:100%!important;overflow-x:hidden!important;}"
+    ".stApp{background:linear-gradient(135deg,#0b0f19 0%,#111827 100%);color:#f3f4f6;}"
+    ".block-container{direction:rtl;text-align:right;}"
+    "div[data-testid='stRadio']>div[role='radiogroup']{display:flex!important;flex-wrap:wrap!important;gap:8px!important;"
+    "background-color:rgba(17,24,39,.92);padding:10px!important;border-radius:12px;}"
+    "div[data-testid='stRadio'] label{background-color:#1f2937!important;color:#d1d5db!important;"
+    "padding:8px 14px!important;border-radius:8px!important;font-weight:700!important;}"
+    "div[data-testid='stRadio'] label>div:first-child{display:none!important;}"
+    "div[data-testid='stRadio'] label:has(input:checked){background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%)!important;color:#fff!important;}"
+    ".cyber-card{background:linear-gradient(145deg,#161e2e 0%,#0f172a 100%);border:1px solid #3b82f6;"
+    "padding:20px;border-radius:16px;text-align:center;margin-bottom:20px;direction:rtl;}"
+    ".stButton>button,.stFormSubmitButton>button{background:linear-gradient(135deg,#10b981 0%,#059669 100%);"
+    "color:#fff;font-weight:bold;border-radius:10px;padding:10px 24px;border:none;width:100%;}"
+    "</style>"
+)
 
-    <div class="maintenance-banner" role="alert">
-        <div class="maintenance-header">
-            <span>⚠️ تنبيه الصيانة والتجربة</span>
-            <span class="maintenance-badge">BETA / MAINTENANCE</span>
-        </div>
-        <p class="maintenance-text">
-            هذا الموقع حالياً <strong>تحت التجربة والصيانة</strong>، وقد تتغير بعض المزايا أو تظهر أخطاء مؤقتة أثناء التطوير.
-        </p>
-    </div>
-    """,
+st.markdown(CSS_STYLE, unsafe_allow_html=True)
+st.markdown(
+    "<div class='maintenance-banner' role='alert'>"
+    "<div style='font-weight:700;color:#fde68a;margin-bottom:6px;'>⚠️ تنبيه الصيانة والتجربة "
+    "<span class='maintenance-badge'>BETA / MAINTENANCE</span></div>"
+    "<p style='margin:0;color:#f3f4f6;'>هذا الموقع حالياً <strong>تحت التجربة والصيانة</strong>، وقد تتغير بعض المزايا أو تظهر أخطاء مؤقتة أثناء التطوير.</p>"
+    "</div>",
     unsafe_allow_html=True,
 )
 
-st.markdown(
-    """
-    <style>
-    html,
-    body,
-    .stApp,
-    [data-testid="stAppViewContainer"],
-    .main,
-    .block-container {
-        width: 100% !important;
-        max-width: 100% !important;
-        overflow-x: hidden !important;
-        box-sizing: border-box !important;
-    }
-    .stApp {
-        background: linear-gradient(135deg, #0b0f19 0%, #111827 100%);
-        color: #f3f4f6;
-    }
-    .block-container {
-        direction: rtl;
-        text-align: right;
-    }
+with st.sidebar:
+    st.markdown("### ⚙️ لوحة التحكم")
+    st.info("نظام تشخيص أعطال الحاسوب الهندسي ومساعدة الطلبة.")
+    st.markdown("---")
+    st.markdown("👨‍💻 **المطور:** منتظر ثامر يوسف")
+    st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
+    st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
+    st.caption("الإصدار: 17.5 (Web3Forms)")
 
-    a.header-anchor,
-    [data-testid="stHeaderActionElements"],
-    .stMarkdown a[href^="#"] {
-        display: none !important;
-        visibility: hidden !important;
-    }
+sections = [
+    "🚀 الرئيسية",
+    "🛠️ تشخيص الأعطال",
+    "⌨️ اختصارات الكيبورد",
+    "💡 الملاحظات والاقتراحات",
+    "⚡ السلامة (ESD)",
+]
+active_section = st.radio("التنقل", sections, horizontal=True, label_visibility="collapsed")
 
-    div[data-testid="stRadio"] > div[role="radiogroup"] {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: wrap !important;
-        gap: 8px !important;
-        direction: rtl !important;
-        background-color: rgba(17, 24, 39, 0.92);
-        padding: 10px !important;
-        border-radius: 12px;
-        border: 1px solid rgba(55, 65, 81, 0.6);
-        width: 100% !important;
-        box-sizing: border-box !important;
-    }
-    div[data-testid="stRadio"] label {
-        background-color: #1f2937 !important;
-        color: #d1d5db !important;
-        padding: 8px 14px !important;
-        border-radius: 8px !important;
-        margin: 0 !important;
-        cursor: pointer !important;
-        border: 1px solid transparent !important;
-        font-weight: 700 !important;
-    }
-    div[data-testid="stRadio"] label > div:first-child {
-        display: none !important;
-    }
-    div[data-testid="stRadio"] label:has(input:checked) {
-        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%) !important;
-        color: #ffffff !important;
-        border-color: #60a5fa !important;
-    }
+if active_section == sections[0]:
+    st.markdown(
+        "<h1 style='margin-bottom:6px;'>⚡ منصة بي سي تاك <span dir='ltr'>(PC TechAssist)</span></h1>",
+        unsafe_allow_html=True,
+    )
+    st.subheader("مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة خطوة بخطوة")
+    st.markdown(
+        "<div class='cyber-card'>"
+        "<h3 style='color:#93c5fd;'>🚀 تصميم وتطوير</h3>"
+        "<h2 style='color:#60a5fa;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
+        "<p style='color:#9ca3af;'><b>التخصص:</b> تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</p>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
-    .cyber-card {
-        background: linear-gradient(145deg, #161e2e 0%, #0f172a 100%);
-        border: 1px solid #3b82f6;
-        padding: 20px;
-        border-radius: 16px;
-        text-align: center;
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-        margin-bottom: 20px;
-        direction: rtl;
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        overflow-wrap: break-word;
-    }
+elif active_section == sections[1]:
+    st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
+    mode = st.radio(
+        "طريقة التشخيص",
+        ["📋 دليل الأعطال المقترحة (30 + الشائعة)", "🧩 تشخيص حسب القطعة والعَرَض"],
+        horizontal=True,
+        label_visibility="collapsed",
+    )
 
-    .stButton>button, .stFormSubmitButton>button {
-        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-        color: white;
-        font-weight: bold;
-        border-radius: 10px;
-        padding: 10px 24px;
-        border: none;
-        width: 100%;
-    }
-
-    [data-testid="stSidebar"] {
-        background-color: #0d1322;
-        border-right: 1px solid #1f2937;
-        min-width: 260px !important;
-        max-width: 85vw !important;
-    }
-    [data-testid="stSidebar"] * {
-        direction: rtl;
-        text-align: right;
-        writing-mode: hori
+    if mode.startswith("📋"):
+        selected_fault = st.selectbox("اختر العطل المقترح:", list(FAULTS_DB.keys()))
+        if st.button("🚀 عرض النتيجة والحل"):
+            fault = FAULTS_DB[selected_fault]
+            st.success(f"✅ {selected_fault} — الصعوبة: {fault['difficulty']}")
+            st.write("**وصف المشكلة:**", fault["desc"])
+            st.write("**الأسباب المحتملة:**")
+            for c in fault["causes"]:
+                st.write(f"- {c}")
+            st.write("**خطوات الحل:**")
+            for i, s in enumerate(fault["steps"], 1):
+                st.write(f"{i}. {s}")
+            shortcuts = FAULT_SHORTCUTS.get(selected_fault, [])
+            if shortcuts:
+                st.info("⌨️ اختصارات وأوامر مرتبطة بنفس العطل:")
+                for key, note in shortcuts:
+                    st.write(f"- `{key}` — {note}")
+            
