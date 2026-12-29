@@ -392,13 +392,17 @@ SYMPTOMS_LIST = [
 st.markdown(
     "<style>"
     ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;}"
-    ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:1rem!important;}"
+    ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:4.5rem!important;}"
     ".cyber-card{background:linear-gradient(145deg,#0f1e3a 0%,#0b1324 100%);border:1.5px solid #3b82f6;"
-    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:22px;border-radius:16px;text-align:center;margin:14px 0 18px 0;}"
+    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:20px;border-radius:16px;text-align:center;margin:12px 0 18px 0;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
     "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
-    "div.stButton>button{width:100%;border-radius:12px;padding:0.65rem 0.75rem;font-weight:700;}"
-    "@media (max-width:640px){h1{font-size:1.75rem!important;}h2{font-size:1.35rem!important;}}"
+    "div.stButton>button{width:100%;border-radius:12px;padding:0.6rem 0.5rem;font-weight:700;font-size:0.88rem;}"
+    "@media (max-width:640px){"
+    "h1{font-size:1.55rem!important;}h2{font-size:1.2rem!important;}"
+    "[data-testid='stHorizontalBlock']{flex-wrap:nowrap!important;gap:6px!important;}"
+    "[data-testid='column']{width:50%!important;flex:1 1 50%!important;min-width:0!important;}"
+    "}"
     "</style>",
     unsafe_allow_html=True,
 )
@@ -420,14 +424,6 @@ with st.sidebar:
 
 st.markdown("<h1>⚡ منصة بي سي تاك (PC TechAssist)</h1>", unsafe_allow_html=True)
 st.subheader("مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة")
-st.markdown(
-    "<div class='cyber-card'>"
-    "<div style='color:#93c5fd;font-weight:700;margin-bottom:6px;'>🚀 تصميم وتطوير</div>"
-    "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
-    "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
-    "</div>",
-    unsafe_allow_html=True,
-)
 
 r1c1, r1c2 = st.columns(2)
 with r1c1:
@@ -448,6 +444,15 @@ with r2c2:
     if st.button(SEC_ESD, key="nav_esd", type="primary" if st.session_state.active_sec == SEC_ESD else "secondary"):
         st.session_state.active_sec = SEC_ESD
         st.rerun()
+
+st.markdown(
+    "<div class='cyber-card'>"
+    "<div style='color:#93c5fd;font-weight:700;margin-bottom:6px;'>🚀 تصميم وتطوير</div>"
+    "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
+    "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
+    "</div>",
+    unsafe_allow_html=True,
+)
 
 st.divider()
 active = st.session_state.active_sec
