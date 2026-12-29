@@ -393,6 +393,8 @@ st.markdown(
     "<style>"
     ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;}"
     ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:1rem!important;}"
+    "div[role='radiogroup']{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;}"
+    "div[role='radiogroup'] label{margin:0!important;white-space:nowrap;}"
     ".cyber-card{background:linear-gradient(145deg,#0f1e3a 0%,#0b1324 100%);border:1.5px solid #3b82f6;"
     "box-shadow:0 0 24px rgba(59,130,246,.22);padding:22px;border-radius:16px;text-align:center;margin:14px 0 20px 0;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
@@ -407,10 +409,14 @@ SEC_DIAG = "🛠️ تشخيص الأعطال"
 SEC_FEED = "💡 الملاحظات والاقتراحات"
 SEC_ESD = "⚡ السلامة (ESD)"
 
+active = st.radio(
+    "التنقل",
+    [SEC_HOME, SEC_DIAG, SEC_FEED, SEC_ESD],
+    horizontal=True,
+    label_visibility="collapsed",
+)
+
 with st.sidebar:
-    st.markdown("### 🧭 الأقسام")
-    active = st.radio("التنقل", [SEC_HOME, SEC_DIAG, SEC_FEED, SEC_ESD], label_visibility="collapsed")
-    st.divider()
     st.markdown("### ⚙️ لوحة التحكم")
     st.info("نظام تشخيص أعطال الحاسوب الهندسي.")
     st.markdown("**المطور:** منتظر ثامر يوسف")
