@@ -392,19 +392,25 @@ SYMPTOMS_LIST = [
 st.markdown(
     "<style>"
     "*,*::before,*::after{box-sizing:border-box!important;}"
-    ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;}"
+    ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;font-size:0.92rem;}"
     "header[data-testid='stHeader']{background:transparent!important;}"
     ".block-container{direction:rtl;text-align:right;max-width:780px!important;width:100%!important;"
-    "margin:0 auto!important;padding:4.8rem 1rem 2rem 1rem!important;}"
+    "margin:0 auto!important;padding:4.6rem 0.9rem 2rem 0.9rem!important;}"
+    "h1{font-size:1.35rem!important;line-height:1.35!important;margin-bottom:0.25rem!important;}"
+    "h2{font-size:1.05rem!important;line-height:1.35!important;}"
+    "h3{font-size:0.92rem!important;line-height:1.4!important;color:#cbd5e1!important;margin-bottom:0.65rem!important;}"
     ".cyber-card{background:linear-gradient(145deg,#0f1e3a 0%,#0b1324 100%);border:1.5px solid #3b82f6;"
-    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:18px;border-radius:16px;text-align:center;"
-    "margin:14px 0 18px 0;max-width:100%!important;overflow-wrap:anywhere;}"
+    "box-shadow:0 0 20px rgba(59,130,246,.2);padding:15px 16px;border-radius:15px;text-align:center;"
+    "margin:12px 0 14px 0;max-width:100%!important;overflow-wrap:anywhere;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
-    "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
+    "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:16px 18px;color:#fee2e2;}"
     "[data-testid='stPills'] [role='radiogroup'],[data-testid='stSegmentedControl'] [role='radiogroup']{"
-    "display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;}"
+    "display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:5px!important;"
+    "width:100%!important;margin:6px 0 10px 0!important;}"
     "[data-testid='stPills'] button,[data-testid='stSegmentedControl'] button{"
-    "width:100%!important;justify-content:center!important;border-radius:12px!important;}"
+    "width:100%!important;justify-content:center!important;border-radius:11px!important;"
+    "font-size:0.8rem!important;padding:0.48rem 0.35rem!important;}"
+    "hr{margin:1.15rem 0 1.35rem 0!important;opacity:0.35!important;}"
     "</style>",
     unsafe_allow_html=True,
 )
@@ -453,9 +459,9 @@ active = st.session_state.active_sec
 if active == SEC_HOME:
     st.markdown(
         "<div class='cyber-card'>"
-        "<div style='color:#93c5fd;font-weight:700;margin-bottom:6px;'>🚀 تصميم وتطوير</div>"
-        "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
-        "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
+        "<div style='color:#93c5fd;font-weight:700;font-size:0.82rem;margin-bottom:4px;'>🚀 تصميم وتطوير</div>"
+        "<h2 style='color:#60a5fa;margin:0 0 6px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
+        "<div style='color:#cbd5e1;font-size:0.84rem;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
         "</div>",
         unsafe_allow_html=True,
     )
