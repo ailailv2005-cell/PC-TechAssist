@@ -352,7 +352,7 @@ FAULT_SHORTCUTS = {
     "انقطاع الإنترنت بشكل متكرر": [("Win + R -> ncpa.cpl", "اتصالات الشبكة.")],
     "تعذر فتح إعدادات أو تطبيقات النظام": [("Ctrl + Shift + Esc", "إدارة المهام.")],
     "القرص الصلب ممتلئ فجأة": [("Win + R -> cleanmgr", "تنظيف القرص.")],
-    "عدم ظهور كرت الشاشة أو انخفاض الإطارات": [("Win + R -> dxdiag", "فحص كرت الشاشة."), ("Win + R -> devmgmt.msc", "إدارة الأجهزة.")],
+    "عدم ظهور كرت الشاشة أو انخفاض الإطارات": [("Win + R -> dxdiag", "فحص كرت الشاشة."), ("Win + R -> devmgmt.msc", "فحص تعريف GPU.")],
     "ضجيج عالٍ جداً من المراوح": [("Ctrl + Shift + Esc", "مراقبة الاستهلاك.")],
     "فشل التعرف على الشاشة الثانية": [("Win + I", "إعدادات العرض.")],
     "بطء شديد بعد التحديث": [("Win + R -> cleanmgr", "تنظيف القرص."), ("Ctrl + Shift + Esc", "مراقبة الموارد.")],
@@ -391,17 +391,21 @@ SYMPTOMS_LIST = [
 
 st.markdown(
     "<style>"
-    ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;}"
-    ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:4.5rem!important;}"
+    ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;overflow-x:hidden;}"
+    "header[data-testid='stHeader']{background:transparent!important;}"
+    ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:4.8rem!important;padding-left:0.9rem!important;padding-right:0.9rem!important;}"
     ".cyber-card{background:linear-gradient(145deg,#0f1e3a 0%,#0b1324 100%);border:1.5px solid #3b82f6;"
-    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:20px;border-radius:16px;text-align:center;margin:12px 0 18px 0;}"
+    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:20px;border-radius:16px;text-align:center;margin:14px 0 18px 0;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
     "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
-    "div.stButton>button{width:100%;border-radius:12px;padding:0.6rem 0.5rem;font-weight:700;font-size:0.88rem;}"
+    "div.stButton>button{width:100%;border-radius:12px;padding:0.65rem 0.45rem;font-weight:700;font-size:0.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}"
     "@media (max-width:640px){"
-    "h1{font-size:1.55rem!important;}h2{font-size:1.2rem!important;}"
-    "[data-testid='stHorizontalBlock']{flex-wrap:nowrap!important;gap:6px!important;}"
-    "[data-testid='column']{width:50%!important;flex:1 1 50%!important;min-width:0!important;}"
+    "h1{font-size:1.45rem!important;line-height:1.35!important;}"
+    "h2{font-size:1.15rem!important;line-height:1.35!important;}"
+    "h3{font-size:1.05rem!important;line-height:1.35!important;}"
+    "div[data-testid='stHorizontalBlock']{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:8px!important;width:100%!important;}"
+    "div[data-testid='stHorizontalBlock']>div[data-testid='column']{flex:1 1 0!important;width:0!important;min-width:0!important;}"
+    "div.stButton>button{font-size:0.78rem;padding:0.6rem 0.25rem;}"
     "}"
     "</style>",
     unsafe_allow_html=True,
@@ -423,7 +427,7 @@ with st.sidebar:
     st.markdown("**المؤسسة:** إعدادية المثنى المهنية المسائية")
 
 st.markdown("<h1>⚡ منصة بي سي تاك (PC TechAssist)</h1>", unsafe_allow_html=True)
-st.subheader("مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة")
+st.markdown("### مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة")
 
 r1c1, r1c2 = st.columns(2)
 with r1c1:
@@ -445,19 +449,18 @@ with r2c2:
         st.session_state.active_sec = SEC_ESD
         st.rerun()
 
-st.markdown(
-    "<div class='cyber-card'>"
-    "<div style='color:#93c5fd;font-weight:700;margin-bottom:6px;'>🚀 تصميم وتطوير</div>"
-    "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
-    "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
-    "</div>",
-    unsafe_allow_html=True,
-)
-
 st.divider()
 active = st.session_state.active_sec
 
 if active == SEC_HOME:
+    st.markdown(
+        "<div class='cyber-card'>"
+        "<div style='color:#93c5fd;font-weight:700;margin-bottom:6px;'>🚀 تصميم وتطوير</div>"
+        "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
+        "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
     st.success("اختر أحد الأقسام الأربعة أعلاه لبدء التشخيص أو مراجعة السلامة أو إرسال ملاحظة.")
 elif active == SEC_DIAG:
     st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
