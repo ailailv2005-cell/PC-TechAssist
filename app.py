@@ -1,11 +1,7 @@
 import requests
 import streamlit as st
 
-st.set_page_config(
-    page_title="بي سي تاك - المساعد الذكي",
-    page_icon="⚡",
-    layout="wide",
-)
+st.set_page_config(page_title="بي سي تاك - المساعد الذكي", page_icon="⚡", layout="wide")
 
 FAULTS_DB = {
     "ظهور رسالة اتصالك غير خاص (30)": {
@@ -184,169 +180,82 @@ FAULT_SHORTCUTS = {
     ],
     "الحاسوب بطيء": [
         ("Ctrl + Shift + Esc", "فتح مدير المهام ومراقبة استهلاك CPU وRAM والقرص."),
-        ("Win + R → cleanmgr", "تشغيل أداة تنظيف الملفات المؤقتة."),
-        ("Win + R → msinfo32", "مراجعة مواصفات النظام وحالة الجهاز."),
+        ("Win + R -> cleanmgr", "تشغيل أداة تنظيف الملفات المؤقتة."),
+        ("Win + R -> msinfo32", "مراجعة مواصفات النظام وحالة الجهاز."),
     ],
     "الإنترنت لا يعمل": [
-        ("Win + R → ncpa.cpl", "فتح اتصالات الشبكة وفحص محول Ethernet/Wi-Fi."),
+        ("Win + R -> ncpa.cpl", "فتح اتصالات الشبكة وفحص محول Ethernet/Wi-Fi."),
         ("Win + I", "الوصول السريع إلى إعدادات الشبكة والإنترنت."),
     ],
     "الحاسوب لا يتصل بشبكة Wi-Fi": [
         ("Win + I", "التحقق من تشغيل Wi-Fi وإيقاف وضع الطيران."),
-        ("Win + R → ncpa.cpl", "فحص محول الشبكة اللاسلكية وتعطيله/تفعيله."),
+        ("Win + R -> ncpa.cpl", "فحص محول الشبكة اللاسلكية وتعطيله/تفعيله."),
     ],
     "الطابعة لا تطبع": [
-        ("Win + R → services.msc", "التحقق من حالة خدمة Print Spooler وإعادة تشغيلها."),
+        ("Win + R -> services.msc", "التحقق من حالة خدمة Print Spooler وإعادة تشغيلها."),
         ("Ctrl + P", "فتح نافذة الطباعة للتأكد من اختيار الطابعة الصحيحة."),
     ],
     "الصوت لا يعمل": [
-        ("Win + R → mmsys.cpl", "فتح إعدادات الصوت وفحص أجهزة التشغيل."),
-        ("Win + R → devmgmt.msc", "التأكد من سلامة تعريف كرت الصوت."),
+        ("Win + R -> mmsys.cpl", "فتح إعدادات الصوت وفحص أجهزة التشغيل."),
+        ("Win + R -> devmgmt.msc", "التأكد من سلامة تعريف كرت الصوت."),
     ],
     "الفلاشة USB لا تظهر": [
-        ("Win + R → diskmgmt.msc", "فحص ظهور الفلاشة والأقسام في إدارة الأقراص."),
+        ("Win + R -> diskmgmt.msc", "فحص ظهور الفلاشة والأقسام في إدارة الأقراص."),
         ("Win + E", "فتح مستكشف الملفات للتأكد من تحديث قائمة الأقراص."),
     ],
     "الشاشة سوداء رغم تشغيل الحاسوب": [
-        ("Win + R → dxdiag", "بعد عودة الصورة، فحص بطاقة الرسوميات وإصدار DirectX."),
-        ("Win + R → devmgmt.msc", "مراجعة تعريف كرت الشاشة."),
+        ("Win + R -> dxdiag", "بعد عودة الصورة، فحص بطاقة الرسوميات وإصدار DirectX."),
+        ("Win + R -> devmgmt.msc", "مراجعة تعريف كرت الشاشة."),
     ],
     "لوحة المفاتيح لا تعمل": [
-        ("Win + R → devmgmt.msc", "فحص تعريف لوحة المفاتيح وحالة المنافذ."),
+        ("Win + R -> devmgmt.msc", "فحص تعريف لوحة المفاتيح وحالة المنافذ."),
     ],
     "الفأرة لا تتحرك": [
-        ("Win + R → devmgmt.msc", "فحص تعريف الفأرة والتأكد من عدم وجود علامة تعجب."),
+        ("Win + R -> devmgmt.msc", "فحص تعريف الفأرة والتأكد من عدم وجود علامة تعجب."),
     ],
     "الحاسوب لا يعمل نهائياً": [
-        ("Win + R → msinfo32", "بعد معالجة الطاقة والإقلاع، توثيق بيانات النظام والـ BIOS."),
+        ("Win + R -> msinfo32", "بعد معالجة الطاقة والإقلاع، توثيق بيانات النظام والـ BIOS."),
     ],
 }
 
-SHORTCUTS_DATA = [
-    ("1", "Win + I", "فتح الإعدادات", "يفتح إعدادات Windows للتحكم بالنظام والأجهزة والشبكة.", "النظام والأساسيات"),
-    ("2", "Win + E", "مستكشف الملفات", "يفتح مستكشف الملفات للوصول إلى الملفات والمجلدات.", "النظام والأساسيات"),
-    ("3", "Win + R", "نافذة التشغيل", "يفتح نافذة Run لتشغيل البرامج وأدوات النظام باستخدام الأوامر.", "النظام والأساسيات"),
-    ("4", "Win + L", "قفل الحاسوب", "يقفل شاشة الحاسوب ويحمي خصوصية المستخدم.", "النظام والأساسيات"),
-    ("5", "Ctrl + Shift + Esc", "إدارة المهام", "يفتح مدير المهام لمراقبة البرامج واستهلاك موارد الجهاز.", "النظام والأساسيات"),
-    ("6", "Alt + Tab", "التنقل بين النوافذ", "يسمح بالتبديل بين البرامج المفتوحة بسرعة.", "النظام والأساسيات"),
-    ("7", "Win + D", "إظهار سطح المكتب", "يعرض سطح المكتب ويخفي النوافذ المفتوحة.", "النظام والأساسيات"),
-    ("8", "Win + Shift + S", "التقاط الشاشة", "يتيح تحديد جزء من الشاشة لالتقاط صورة له.", "النظام والأساسيات"),
-    ("9", "Win + S", "البحث", "يفتح البحث للعثور على الملفات والبرامج والإعدادات.", "النظام والأساسيات"),
-    ("10", "Win + V", "سجل الحافظة", "يعرض العناصر التي نسختها سابقاً، بعد تفعيل سجل الحافظة.", "النظام والأساسيات"),
-    ("11", "Ctrl + N", "إنشاء نافذة جديدة", "يفتح نافذة أو مستنداً جديداً في البرامج التي تدعم ذلك.", "الكتابة والتحرير"),
-    ("12", "Ctrl + O", "فتح ملف", "يفتح نافذة اختيار الملفات لفتح مستند أو ملف موجود.", "الكتابة والتحرير"),
-    ("13", "Ctrl + K", "إدراج رابط", "يسمح بإضافة رابط داخل المستندات والبرامج الداعمة.", "الكتابة والتحرير"),
-    ("14", "Ctrl + E", "توسيط النص", "يجعل النص في منتصف الصفحة في برامج تحرير النصوص مثل Word.", "الكتابة والتحرير"),
-    ("15", "Ctrl + L", "محاذاة النص لليسار", "يجعل النص بمحاذاة الجهة اليسرى في البرامج الداعمة.", "الكتابة والتحرير"),
-    ("16", "Ctrl + R", "محاذاة النص لليمين", "يجعل النص بمحاذاة الجهة اليمنى في برامج تحرير النصوص.", "الكتابة والتحرير"),
-    ("17", "Ctrl + J", "ضبط النص", "يجعل النص بمحاذاة الجهتين في برامج تحرير النصوص.", "الكتابة والتحرير"),
-    ("18", "Ctrl + Shift + >", "تكبير حجم الخط", "يزيد حجم الخط في البرامج التي تدعم هذا الاختصار.", "الكتابة والتحرير"),
-    ("19", "Ctrl + Shift + <", "تصغير حجم الخط", "يقلل حجم الخط في البرامج التي تدعم هذا الاختصار.", "الكتابة والتحرير"),
-    ("20", "Shift + Enter", "سطر جديد دون فقرة جديدة", "ينقلك إلى سطر جديد مع البقاء ضمن الفقرة نفسها في البرامج الداعمة.", "الكتابة والتحرير"),
-    ("21", "Ctrl + N", "نافذة مستكشف جديدة", "يفتح نافذة جديدة من مستكشف الملفات.", "مستكشف الملفات"),
-    ("22", "Ctrl + Shift + E", "توسيع مجلدات التنقل", "يعرض المجلدات الفرعية للمجلد المحدد في جزء التنقل.", "مستكشف الملفات"),
-    ("23", "Alt + Left", "الرجوع للخلف", "يرجع إلى المجلد السابق في مستكشف الملفات.", "مستكشف الملفات"),
-    ("24", "Alt + Right", "الانتقال للأمام", "ينتقل إلى المجلد التالي بعد الرجوع.", "مستكشف الملفات"),
-    ("25", "Ctrl + Mouse Wheel", "تغيير حجم الأيقونات", "يغيّر حجم عرض الملفات والأيقونات في مستكشف الملفات.", "مستكشف الملفات"),
-    ("26", "Shift + F10", "قائمة الخيارات", "يفتح قائمة الخيارات للملف أو العنصر المحدد، مثل الضغط بزر الفأرة الأيمن.", "مستكشف الملفات"),
-    ("27", "Alt + P", "لوحة المعاينة", "إظهار أو إخفاء لوحة معاينة الملفات في مستكشف الملفات.", "مستكشف الملفات"),
-    ("28", "Ctrl + Shift + 1", "عرض أيقونات كبيرة جداً", "تغيير طريقة عرض الملفات إلى أيقونات كبيرة جداً في مستكشف الملفات.", "مستكشف الملفات"),
-    ("29", "Ctrl + Shift + 6", "عرض التفاصيل", "يعرض الملفات مع معلومات مثل الاسم والنوع والحجم والتعديل.", "مستكشف الملفات"),
-    ("30", "Ctrl + Shift + 2", "عرض أيقونات كبيرة", "تغيير طريقة عرض الملفات إلى أيقونات كبيرة.", "مستكشف الملفات"),
-    ("31", "Ctrl + Shift + Esc", "إدارة المهام", "متابعة استهلاك المعالج CPU والذاكرة RAM والقرص Disk.", "تشخيص وصيانة الحاسوب"),
-    ("32", "Win + R ثم msinfo32", "معلومات النظام", "عرض معلومات تفصيلية عن مكونات الحاسوب ونظام التشغيل.", "تشخيص وصيانة الحاسوب"),
-    ("33", "Win + R ثم dxdiag", "أداة تشخيص DirectX", "عرض معلومات بطاقة الرسوميات والصوت وإصدار DirectX.", "تشخيص وصيانة الحاسوب"),
-    ("34", "Win + R ثم devmgmt.msc", "إدارة الأجهزة", "فتح Device Manager لمشاهدة الأجهزة والتعريفات المثبتة.", "تشخيص وصيانة الحاسوب"),
-    ("35", "Win + R ثم diskmgmt.msc", "إدارة الأقراص", "عرض الأقراص والأقسام ومساحات التخزين.", "تشخيص وصيانة الحاسوب"),
-    ("36", "Win + R ثم services.msc", "خدمات Windows", "عرض خدمات النظام وحالتها.", "تشخيص وصيانة الحاسوب"),
-    ("37", "Win + R ثم appwiz.cpl", "البرامج المثبتة", "فتح قائمة البرامج المثبتة لإدارتها وإلغاء تثبيتها.", "تشخيص وصيانة الحاسوب"),
-    ("38", "Win + R ثم ncpa.cpl", "اتصالات الشبكة", "عرض محولات الشبكة وإعداداتها.", "تشخيص وصيانة الحاسوب"),
-    ("39", "Win + R ثم mmsys.cpl", "إعدادات الصوت", "فتح إعدادات أجهزة الصوت والتشغيل والتسجيل.", "تشخيص وصيانة الحاسوب"),
-    ("40", "Win + R ثم cleanmgr", "تنظيف القرص", "تشغيل أداة تنظيف الملفات المؤقتة والملفات غير الضرورية.", "تشخيص وصيانة الحاسوب"),
-    ("41", "Ctrl + Shift + N", "نافذة تصفح خفي", "فتح نافذة تصفح خاصة في متصفح Google Chrome.", "الإنترنت والاتصال"),
-    ("42", "Ctrl + Shift + Delete", "حذف بيانات التصفح", "فتح خيارات حذف سجل التصفح وملفات التخزين المؤقت.", "الإنترنت والاتصال"),
-    ("43", "Ctrl + 1 إلى Ctrl + 8", "الانتقال إلى تبويب محدد", "الانتقال إلى علامة التبويب حسب ترتيبها في المتصفح.", "الإنترنت والاتصال"),
-    ("44", "Ctrl + 9", "آخر تبويب", "الانتقال إلى آخر علامة تبويب مفتوحة.", "الإنترنت والاتصال"),
-    ("45", "F6", "تحديد شريط العنوان", "الانتقال إلى شريط عنوان المتصفح في المتصفحات الداعمة.", "الإنترنت والاتصال"),
-    ("46", "Ctrl + Shift + B", "شريط المفضلة", "إظهار أو إخفاء شريط المفضلة في المتصفحات الداعمة.", "الإنترنت والاتصال"),
-    ("47", "Ctrl + +", "تكبير المحتوى", "تكبير عرض الصفحة في المتصفح.", "الإنترنت والاتصال"),
-    ("48", "Ctrl + -", "تصغير المحتوى", "تصغير عرض الصفحة في المتصفح.", "الإنترنت والاتصال"),
-    ("49", "Ctrl + F", "البحث عن كلمة", "العثور على كلمة محددة داخل المستند أو صفحة الإنترنت.", "اختصارات مهمة للطلاب"),
-    ("50", "Ctrl + S", "حفظ العمل", "حفظ التغييرات حتى لا تضيع عند إغلاق البرنامج.", "اختصارات مهمة للطلاب"),
-    ("51", "Ctrl + P", "طباعة المستند", "فتح إعدادات الطباعة لاختيار الطابعة والصفحات.", "اختصارات مهمة للطلاب"),
-    ("52", "Win + Shift + S", "تصوير جزء من الشاشة", "التقاط صورة للشرح أو الخطأ الذي يظهر على الشاشة.", "اختصارات مهمة للطلاب"),
-    ("53", "Win + .", "الرموز التعبيرية", "فتح لوحة الرموز والرموز التعبيرية.", "اختصارات مهمة للطلاب"),
-    ("54", "Ctrl + Mouse Wheel", "تكبير وتصغير العرض", "تغيير حجم العرض في العديد من البرامج.", "اختصارات مهمة للطلاب"),
-    ("55", "Ctrl + F4", "إغلاق المستند الحالي", "إغلاق المستند أو التبويب الداخلي في البرامج التي تدعم ذلك دون إغلاق البرنامج بالكامل.", "اختصارات مهمة للطلاب"),
-]
-
-CSS_STYLE = (
-    "<style>"
-    ".maintenance-banner{background:linear-gradient(135deg,rgba(168,85,247,.16),rgba(245,158,11,.16));"
-    "border:1px solid rgba(251,191,36,.55);border-right:5px solid #f59e0b;border-radius:14px;"
-    "padding:16px 20px;margin:8px 0 20px 0;color:#fef3c7;direction:rtl;text-align:right;}"
-    ".maintenance-badge{background:rgba(245,158,11,.22);border:1px solid rgba(253,230,138,.45);"
-    "color:#fef08a;font-size:.78rem;padding:2px 10px;border-radius:999px;font-weight:600;}"
-    "html,body,.stApp,[data-testid='stAppViewContainer'],.main,.block-container{max-width:100%!important;overflow-x:hidden!important;}"
-    ".stApp{background:linear-gradient(135deg,#0b0f19 0%,#111827 100%);color:#f3f4f6;}"
-    ".block-container{direction:rtl;text-align:right;}"
-    "div[data-testid='stRadio']>div[role='radiogroup']{display:flex!important;flex-wrap:wrap!important;gap:8px!important;"
-    "background-color:rgba(17,24,39,.92);padding:10px!important;border-radius:12px;}"
-    "div[data-testid='stRadio'] label{background-color:#1f2937!important;color:#d1d5db!important;"
-    "padding:8px 14px!important;border-radius:8px!important;font-weight:700!important;}"
-    "div[data-testid='stRadio'] label>div:first-child{display:none!important;}"
-    "div[data-testid='stRadio'] label:has(input:checked){background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%)!important;color:#fff!important;}"
-    ".cyber-card{background:linear-gradient(145deg,#161e2e 0%,#0f172a 100%);border:1px solid #3b82f6;"
-    "padding:20px;border-radius:16px;text-align:center;margin-bottom:20px;direction:rtl;}"
-    ".stButton>button,.stFormSubmitButton>button{background:linear-gradient(135deg,#10b981 0%,#059669 100%);"
-    "color:#fff;font-weight:bold;border-radius:10px;padding:10px 24px;border:none;width:100%;}"
-    "</style>"
-)
-
-st.markdown(CSS_STYLE, unsafe_allow_html=True)
 st.markdown(
-    "<div class='maintenance-banner' role='alert'>"
-    "<div style='font-weight:700;color:#fde68a;margin-bottom:6px;'>⚠️ تنبيه الصيانة والتجربة "
-    "<span class='maintenance-badge'>BETA / MAINTENANCE</span></div>"
-    "<p style='margin:0;color:#f3f4f6;'>هذا الموقع حالياً <strong>تحت التجربة والصيانة</strong>، وقد تتغير بعض المزايا أو تظهر أخطاء مؤقتة أثناء التطوير.</p>"
-    "</div>",
+    "<style>"
+    ".stApp{background:linear-gradient(135deg,#0b0f19 0%,#111827 100%);color:#f3f4f6;}"
+    ".block-container{direction:rtl;text-align:right;max-width:100%!important;}"
+    ".banner{border:1px solid #f59e0b;border-right:5px solid #f59e0b;border-radius:12px;"
+    "padding:14px 18px;margin-bottom:16px;background:rgba(245,158,11,.14);}"
+    "div[data-testid='stRadio']>div[role='radiogroup']{display:flex;flex-wrap:wrap;gap:8px;}"
+    "</style>",
+    unsafe_allow_html=True,
+)
+st.markdown(
+    "<div class='banner'><b>⚠️ تنبيه الصيانة:</b> الموقع تحت التجربة والصيانة.</div>",
     unsafe_allow_html=True,
 )
 
 with st.sidebar:
     st.markdown("### ⚙️ لوحة التحكم")
-    st.info("نظام تشخيص أعطال الحاسوب الهندسي ومساعدة الطلبة.")
-    st.markdown("---")
-    st.markdown("👨‍💻 **المطور:** منتظر ثامر يوسف")
-    st.markdown("🏫 **التخصص:** تجميع وصيانة الحاسوب")
-    st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
-    st.caption("الإصدار: 17.5 (Web3Forms)")
+    st.info("نظام تشخيص أعطال الحاسوب الهندسي.")
+    st.markdown("**المطور:** منتظر ثامر يوسف")
+    st.markdown("**التخصص:** تجميع وصيانة الحاسوب")
+    st.markdown("**المؤسسة:** إعدادية المثنى المهنية المسائية")
 
-SECTION_HOME = "🚀 الرئيسية"
-SECTION_DIAG = "🛠️ تشخيص الأعطال"
-SECTION_KEYS = "⌨️ اختصارات الكيبورد"
-SECTION_FEEDBACK = "💡 الملاحظات والاقتراحات"
-SECTION_ESD = "⚡ السلامة (ESD)"
+SEC_HOME = "🚀 الرئيسية"
+SEC_DIAG = "🛠️ تشخيص الأعطال"
+SEC_FEED = "💡 الملاحظات والاقتراحات"
+SEC_ESD = "⚡ السلامة (ESD)"
 
-sections = [SECTION_HOME, SECTION_DIAG, SECTION_KEYS, SECTION_FEEDBACK, SECTION_ESD]
-active_section = st.radio("التنقل", sections, horizontal=True, label_visibility="collapsed")
+sections = [SEC_HOME, SEC_DIAG, SEC_FEED, SEC_ESD]
+active = st.radio("التنقل", sections, horizontal=True, label_visibility="collapsed")
 
-if active_section == SECTION_HOME:
-    st.markdown(
-        "<h1 style='margin-bottom:6px;'>⚡ منصة بي سي تاك <span dir='ltr'>(PC TechAssist)</span></h1>",
-        unsafe_allow_html=True,
-    )
-    st.subheader("مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة خطوة بخطوة")
-    st.markdown(
-        "<div class='cyber-card'>"
-        "<h3 style='color:#93c5fd;'>🚀 تصميم وتطوير</h3>"
-        "<h2 style='color:#60a5fa;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
-        "<p style='color:#9ca3af;'><b>التخصص:</b> تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</p>"
-        "</div>",
-        unsafe_allow_html=True,
-    )
+if active == SEC_HOME:
+    st.title("⚡ منصة بي سي تاك (PC TechAssist)")
+    st.subheader("مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة")
+    with st.container(border=True):
+        st.markdown("### منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية")
+        st.write("التخصص: تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد")
 
-elif active_section == SECTION_DIAG:
+elif active == SEC_DIAG:
     st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
     mode = st.radio(
         "طريقة التشخيص",
@@ -354,19 +263,106 @@ elif active_section == SECTION_DIAG:
         horizontal=True,
         label_visibility="collapsed",
     )
-
     if mode.startswith("📋"):
-        selected_fault = st.selectbox("اختر العطل المقترح:", list(FAULTS_DB.keys()))
+        fault_name = st.selectbox("اختر العطل:", list(FAULTS_DB.keys()))
         if st.button("🚀 عرض النتيجة والحل"):
-            fault = FAULTS_DB[selected_fault]
-            st.success(f"✅ {selected_fault} — الصعوبة: {fault['difficulty']}")
-            st.write("**وصف المشكلة:**", fault["desc"])
-            st.write("**الأسباب المحتملة:**")
-            for c in fault["causes"]:
+            info = FAULTS_DB[fault_name]
+            st.success(f"{fault_name} — الصعوبة: {info['difficulty']}")
+            st.write("**الوصف:**", info["desc"])
+            st.write("**الأسباب:**")
+            for c in info["causes"]:
                 st.write(f"- {c}")
-            st.write("**خطوات الحل:**")
-            for i, s in enumerate(fault["steps"], 1):
+            st.write("**الخطوات:**")
+            for i, s in enumerate(info["steps"], 1):
                 st.write(f"{i}. {s}")
-            shortcuts = FAULT_SHORTCUTS.get(selected_fault, [])
-            if shortcuts:
-                st.info("⌨️ اختصارات وأوامر مرت
+            pairs = FAULT_SHORTCUTS.get(fault_name, [])
+            if pairs:
+                st.info("⌨️ اختصارات وأوامر مرتبطة بنفس العطل:")
+                for key, note in pairs:
+                    st.write(f"- `{key}` — {note}")
+            st.warning(f"🛡️ الوقاية: {info['prevention']}")
+    else:
+        c1, c2 = st.columns(2)
+        with c1:
+            comp = st.selectbox(
+                "القطعة:",
+                [
+                    "الذاكرة العشوائية (RAM)",
+                    "المعالج (CPU) ومبرد الحرارة",
+                    "وحدة تزويد الطاقة (PSU)",
+                    "بطاقة الرسوميات (GPU)",
+                    "اللوحة الأم (Motherboard)",
+                    "وحدات التخزين (HDD / SSD)",
+                    "بطارية النظام (CMOS / BIOS)",
+                ],
+            )
+        with c2:
+            sym = st.selectbox(
+                "العَرَض:",
+                [
+                    "عدم الإقلاع أو صفارات إنذار",
+                    "فقدان كامل للطاقة",
+                    "ارتفاع الحرارة وإطفاء تلقائي",
+                    "شاشة سوداء بدون إشارة",
+                    "فشل التعرف على القرص",
+                    "إعادة تشغيل عشوائية",
+                    "شاشة الموت الزرقاء (BSOD)",
+                ],
+            )
+        if st.button("🚀 تشغيل التشخيص"):
+            tips_map = {
+                "RAM": (["افصل الطاقة وأخرج RAM.", "نظّف التلامس بممحاة ناعمة.", "أعد التثبيت بإحكام."], "Ctrl + Shift + Esc"),
+                "CPU": (["تحقق من مروحة CPU_FAN.", "افحص المعجون الحراري.", "تأكد من ضغط المشتت."], "Ctrl + Shift + Esc"),
+                "PSU": (["افحص كابل 24-pin و8-pin.", "تحقق من أسلاك F_PANEL.", "اختبر المقبس."], "Win + R -> msinfo32"),
+                "HDD": (["افحص كابلات SATA أو M.2.", "تأكد من ظهور القرص في BIOS.", "افحص S.M.A.R.T."], "Win + R -> diskmgmt.msc"),
+                "CMOS": (["قِس بطارية CR2032.", "أعد ضبط BIOS أو CLR_CMOS.", "تحقق من تحديث BIOS."], "Win + R -> msinfo32"),
+            }
+            key = next((k for k in tips_map if k in comp), None)
+            tips, cmd = tips_map.get(
+                key,
+                (["افحص كابل العرض وتثبيت GPU.", "راقب الحرارة.", "تحقق من قواعد Standoffs."], "Win + R -> dxdiag"),
+            )
+            st.success(f"{comp} — {sym}")
+            for i, t in enumerate(tips, 1):
+                st.write(f"{i}. {t}")
+            st.info(f"⌨️ اختصار/أمر مرتبط بالعطل: `{cmd}`")
+
+elif active == SEC_FEED:
+    st.header("💡 الملاحظات والاقتراحات")
+    key = st.secrets.get("WEB3FORMS_ACCESS_KEY", "")
+    with st.form("fb", clear_on_submit=True):
+        name = st.text_input("الاسم الكامل")
+        email = st.text_input("البريد الإلكتروني")
+        kind = st.selectbox("النوع:", ["إبلاغ عن خطأ", "اقتراح عطل", "ملاحظة على الواجهة"])
+        msg = st.text_area("التفاصيل", height=110)
+        ok = st.form_submit_button("📤 إرسال")
+    if ok:
+        if not name.strip() or not msg.strip():
+            st.warning("أدخل الاسم والتفاصيل.")
+        elif not key:
+            st.error("أضف WEB3FORMS_ACCESS_KEY في Streamlit Secrets.")
+        else:
+            payload = {
+                "access_key": key,
+                "subject": f"[{kind}] PC TechAssist",
+                "from_name": name.strip(),
+                "email": email.strip() or "no-reply@pctechassist.local",
+                "message": msg.strip(),
+            }
+            try:
+                res = requests.post("https://api.web3forms.com/submit", json=payload, timeout=15)
+                data = res.json() if res.content else {}
+                if res.status_code == 200 and data.get("success"):
+                    st.success("✅ تم الإرسال بنجاح.")
+                else:
+                    st.error(data.get("message", "تعذر الإرسال"))
+            except Exception as e:
+                st.error(str(e))
+
+else:
+    st.header("⚡ السلامة من التفريغ الكهروستاتيكي (ESD)")
+    with st.container(border=True):
+        st.warning("⚠️ إرشادات السلامة قبل فتح الحاسوب:")
+        st.write("1. ارتدِ سوار التأريض أو المس سطحاً معدنياً مؤرضاً.")
+        st.write("2. افصل كابل الكهرباء وفرّغ الشحنات المتبقية.")
+        st.write("3. استخدم مفكات معزولة وتجنب السجاد أو الأقمشة المولّدة للكهرباء الساكنة.")
