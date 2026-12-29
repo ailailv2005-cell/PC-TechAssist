@@ -394,22 +394,17 @@ st.markdown(
     "*,*::before,*::after{box-sizing:border-box!important;}"
     ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;}"
     "header[data-testid='stHeader']{background:transparent!important;}"
-    ".block-container{direction:rtl;text-align:right;max-width:1100px!important;width:100%!important;"
-    "padding-top:4.8rem!important;padding-left:0.75rem!important;padding-right:0.75rem!important;}"
+    ".block-container{direction:rtl;text-align:right;max-width:780px!important;width:100%!important;"
+    "margin:0 auto!important;padding:4.8rem 1rem 2rem 1rem!important;}"
     ".cyber-card{background:linear-gradient(145deg,#0f1e3a 0%,#0b1324 100%);border:1.5px solid #3b82f6;"
-    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:18px;border-radius:16px;text-align:center;margin:14px 0 18px 0;}"
+    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:18px;border-radius:16px;text-align:center;"
+    "margin:14px 0 18px 0;max-width:100%!important;overflow-wrap:anywhere;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
     "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
-    "div.stButton>button{width:100%!important;border-radius:12px;padding:0.62rem 0.4rem;font-weight:700;font-size:0.86rem;}"
-    "@media (max-width:640px){"
-    "h1{font-size:1.35rem!important;line-height:1.35!important;}"
-    "h3{font-size:1.0rem!important;line-height:1.35!important;}"
-    "div[data-testid='stHorizontalBlock']{display:flex!important;flex-direction:row!important;"
-    "flex-wrap:nowrap!important;gap:6px!important;width:100%!important;max-width:100%!important;}"
-    "div[data-testid='stHorizontalBlock']>div[data-testid='column']{flex:1 1 50%!important;"
-    "width:50%!important;max-width:50%!important;min-width:0!important;padding:0!important;}"
-    "div.stButton>button{font-size:0.74rem!important;padding:0.55rem 0.2rem!important;white-space:nowrap;}"
-    "}"
+    "[data-testid='stPills'] [role='radiogroup'],[data-testid='stSegmentedControl'] [role='radiogroup']{"
+    "display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;}"
+    "[data-testid='stPills'] button,[data-testid='stSegmentedControl'] button{"
+    "width:100%!important;justify-content:center!important;border-radius:12px!important;}"
     "</style>",
     unsafe_allow_html=True,
 )
@@ -418,6 +413,7 @@ SEC_HOME = "🚀 الرئيسية"
 SEC_DIAG = "🛠️ تشخيص الأعطال"
 SEC_FEED = "💡 الملاحظات والاقتراحات"
 SEC_ESD = "⚡ السلامة (ESD)"
+SECTIONS = [SEC_HOME, SEC_DIAG, SEC_FEED, SEC_ESD]
 
 if "active_sec" not in st.session_state:
     st.session_state.active_sec = SEC_HOME
@@ -432,25 +428,24 @@ with st.sidebar:
 st.markdown("<h1>⚡ منصة بي سي تاك (PC TechAssist)</h1>", unsafe_allow_html=True)
 st.markdown("### مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة")
 
-r1c1, r1c2 = st.columns(2)
-with r1c1:
-    if st.button(SEC_HOME, key="nav_home", type="primary" if st.session_state.active_sec == SEC_HOME else "secondary"):
-        st.session_state.active_sec = SEC_HOME
-        st.rerun()
-with r1c2:
-    if st.button(SEC_DIAG, key="nav_diag", type="primary" if st.session_state.active_sec == SEC_DIAG else "secondary"):
-        st.session_state.active_sec = SEC_DIAG
-        st.rerun()
+if hasattr(st, "segmented_control"):
+    picked = st.segmented_control(
+        "الأقسام",
+        options=SECTIONS,
+        default=st.session_state.active_sec,
+        label_visibility="collapsed",
+    )
+else:
+    picked = st.pills(
+        "الأقسام",
+        options=SECTIONS,
+        default=st.session_state.active_sec,
+        label_visibility="collapsed",
+    )
 
-r2c1, r2c2 = st.columns(2)
-with r2c1:
-    if st.button(SEC_FEED, key="nav_feed", type="primary" if st.session_state.active_sec == SEC_FEED else "secondary"):
-        st.session_state.active_sec = SEC_FEED
-        st.rerun()
-with r2c2:
-    if st.button(SEC_ESD, key="nav_esd", type="primary" if st.session_state.active_sec == SEC_ESD else "secondary"):
-        st.session_state.active_sec = SEC_ESD
-        st.rerun()
+if picked and picked != st.session_state.active_sec:
+    st.session_state.active_sec = picked
+    st.rerun()
 
 st.divider()
 active = st.session_state.active_sec
