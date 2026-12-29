@@ -393,12 +393,11 @@ st.markdown(
     "<style>"
     ".stApp{background:linear-gradient(135deg,#070b14 0%,#0f172a 100%);color:#f3f4f6;}"
     ".block-container{direction:rtl;text-align:right;max-width:1100px!important;padding-top:1rem!important;}"
-    "div[role='radiogroup']{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;width:100%;}"
-    "div[role='radiogroup'] label{margin:0!important;white-space:nowrap;}"
     ".cyber-card{background:linear-gradient(145deg,#0f1e3a 0%,#0b1324 100%);border:1.5px solid #3b82f6;"
-    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:22px;border-radius:16px;text-align:center;margin:14px 0 20px 0;}"
+    "box-shadow:0 0 24px rgba(59,130,246,.22);padding:22px;border-radius:16px;text-align:center;margin:14px 0 18px 0;}"
     ".esd-danger{background:linear-gradient(145deg,rgba(239,68,68,.18),rgba(127,29,29,.22));"
     "border:1.5px solid #ef4444;border-right:6px solid #ef4444;border-radius:14px;padding:18px 20px;color:#fee2e2;}"
+    "div.stButton>button{width:100%;border-radius:12px;padding:0.65rem 0.75rem;font-weight:700;}"
     "@media (max-width:640px){h1{font-size:1.75rem!important;}h2{font-size:1.35rem!important;}}"
     "</style>",
     unsafe_allow_html=True,
@@ -409,12 +408,8 @@ SEC_DIAG = "🛠️ تشخيص الأعطال"
 SEC_FEED = "💡 الملاحظات والاقتراحات"
 SEC_ESD = "⚡ السلامة (ESD)"
 
-active = st.radio(
-    "التنقل",
-    [SEC_HOME, SEC_DIAG, SEC_FEED, SEC_ESD],
-    horizontal=True,
-    label_visibility="collapsed",
-)
+if "active_sec" not in st.session_state:
+    st.session_state.active_sec = SEC_HOME
 
 with st.sidebar:
     st.markdown("### ⚙️ لوحة التحكم")
@@ -423,17 +418,42 @@ with st.sidebar:
     st.markdown("**التخصص:** تجميع وصيانة الحاسوب")
     st.markdown("**المؤسسة:** إعدادية المثنى المهنية المسائية")
 
+st.markdown("<h1>⚡ منصة بي سي تاك (PC TechAssist)</h1>", unsafe_allow_html=True)
+st.subheader("مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة")
+st.markdown(
+    "<div class='cyber-card'>"
+    "<div style='color:#93c5fd;font-weight:700;margin-bottom:6px;'>🚀 تصميم وتطوير</div>"
+    "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
+    "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
+    "</div>",
+    unsafe_allow_html=True,
+)
+
+r1c1, r1c2 = st.columns(2)
+with r1c1:
+    if st.button(SEC_HOME, key="nav_home", type="primary" if st.session_state.active_sec == SEC_HOME else "secondary"):
+        st.session_state.active_sec = SEC_HOME
+        st.rerun()
+with r1c2:
+    if st.button(SEC_DIAG, key="nav_diag", type="primary" if st.session_state.active_sec == SEC_DIAG else "secondary"):
+        st.session_state.active_sec = SEC_DIAG
+        st.rerun()
+
+r2c1, r2c2 = st.columns(2)
+with r2c1:
+    if st.button(SEC_FEED, key="nav_feed", type="primary" if st.session_state.active_sec == SEC_FEED else "secondary"):
+        st.session_state.active_sec = SEC_FEED
+        st.rerun()
+with r2c2:
+    if st.button(SEC_ESD, key="nav_esd", type="primary" if st.session_state.active_sec == SEC_ESD else "secondary"):
+        st.session_state.active_sec = SEC_ESD
+        st.rerun()
+
+st.divider()
+active = st.session_state.active_sec
+
 if active == SEC_HOME:
-    st.markdown("<h1>⚡ منصة بي سي تاك (PC TechAssist)</h1>", unsafe_allow_html=True)
-    st.subheader("مساعد ذكي لتشخيص أعطال الحاسوب وتوجيه طلبة الصيانة")
-    st.markdown(
-        "<div class='cyber-card'>"
-        "<div style='color:#93c5fd;font-weight:700;margin-bottom:6px;'>🚀 تصميم وتطوير</div>"
-        "<h2 style='color:#60a5fa;margin:0 0 8px 0;'>منتظر ثامر يوسف — إعدادية المثنى المهنية المسائية</h2>"
-        "<div style='color:#cbd5e1;'>قسم تجميع وصيانة الحاسوب (المرحلة الأولى) | بغداد</div>"
-        "</div>",
-        unsafe_allow_html=True,
-    )
+    st.success("اختر أحد الأقسام الأربعة أعلاه لبدء التشخيص أو مراجعة السلامة أو إرسال ملاحظة.")
 elif active == SEC_DIAG:
     st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
     mode = st.radio(
