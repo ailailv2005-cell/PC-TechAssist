@@ -322,16 +322,16 @@ with st.sidebar:
     st.markdown("📚 **المؤسسة:** إعدادية المثنى المهنية المسائية")
     st.caption("الإصدار: 17.5 (Web3Forms)")
 
-sections = [
-    "🚀 الرئيسية",
-    "🛠️ تشخيص الأعطال",
-    "⌨️ اختصارات الكيبورد",
-    "💡 الملاحظات والاقتراحات",
-    "⚡ السلامة (ESD)",
-]
+SECTION_HOME = "🚀 الرئيسية"
+SECTION_DIAG = "🛠️ تشخيص الأعطال"
+SECTION_KEYS = "⌨️ اختصارات الكيبورد"
+SECTION_FEEDBACK = "💡 الملاحظات والاقتراحات"
+SECTION_ESD = "⚡ السلامة (ESD)"
+
+sections = [SECTION_HOME, SECTION_DIAG, SECTION_KEYS, SECTION_FEEDBACK, SECTION_ESD]
 active_section = st.radio("التنقل", sections, horizontal=True, label_visibility="collapsed")
 
-if active_section == sections[0]:
+if active_section == SECTION_HOME:
     st.markdown(
         "<h1 style='margin-bottom:6px;'>⚡ منصة بي سي تاك <span dir='ltr'>(PC TechAssist)</span></h1>",
         unsafe_allow_html=True,
@@ -346,7 +346,7 @@ if active_section == sections[0]:
         unsafe_allow_html=True,
     )
 
-elif active_section == sections[1]:
+elif active_section == SECTION_DIAG:
     st.header("🛠️ محطة التشخيص الهندسي المتقدم للأعطال")
     mode = st.radio(
         "طريقة التشخيص",
@@ -369,7 +369,4 @@ elif active_section == sections[1]:
                 st.write(f"{i}. {s}")
             shortcuts = FAULT_SHORTCUTS.get(selected_fault, [])
             if shortcuts:
-                st.info("⌨️ اختصارات وأوامر مرتبطة بنفس العطل:")
-                for key, note in shortcuts:
-                    st.write(f"- `{key}` — {note}")
-            
+                st.info("⌨️ اختصارات وأوامر مرت
